@@ -538,7 +538,6 @@ export interface Session {
  */
 export interface Account {
   id: number;
-  issuer: string;
   accountId: string;
   providerId: string;
   user: number | User;
@@ -1076,7 +1075,6 @@ export interface SessionsSelect<T extends boolean = true> {
  * via the `definition` "accounts_select".
  */
 export interface AccountsSelect<T extends boolean = true> {
-  issuer?: T;
   accountId?: T;
   providerId?: T;
   user?: T;
@@ -1449,7 +1447,10 @@ export interface TaskSchedulePublish {
       value: number | Post;
     } | null;
     global?: string | null;
-    user?: (number | null) | User;
+    user?: {
+      relationTo: 'users';
+      value: number | User;
+    } | null;
   };
   output?: unknown;
 }
