@@ -40,7 +40,7 @@ Enhanced authentication using [Better Auth](https://better-auth.com).
 
 - **Framework**: [Next.js 16](https://nextjs.org) (App Router)
 - **CMS**: [Payload CMS 3](https://payloadcms.com)
-- **Database**: PostgreSQL (via Vercel Postgres/Neon)
+- **Database**: PostgreSQL (`@payloadcms/db-postgres`; Neon on Vercel)
 - **Styling**: [Tailwind CSS v4](https://tailwindcss.com)
 - **Storage**: Vercel Blob Storage
 
@@ -48,7 +48,7 @@ Enhanced authentication using [Better Auth](https://better-auth.com).
 
 ### Prerequisites
 
-- Node.js 20+
+- Node.js 22.23.4+ (CI and the Dockerfile use Node 26)
 - pnpm
 - PostgreSQL database
 
