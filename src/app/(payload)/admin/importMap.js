@@ -1,3 +1,8 @@
+import { CollectionEditRedirect as CollectionEditRedirect_2c550ad279d0d663672f8eadfd8fc469 } from '@delmaredigital/payload-experiments/admin/rsc'
+import { TestsCollectionListView as TestsCollectionListView_2c550ad279d0d663672f8eadfd8fc469 } from '@delmaredigital/payload-experiments/admin/rsc'
+import { MetricSourceSelect as MetricSourceSelect_225f5335eecf54cc4be451723630bab3 } from '@delmaredigital/payload-experiments/admin/client'
+import { GoalEditRedirect as GoalEditRedirect_2c550ad279d0d663672f8eadfd8fc469 } from '@delmaredigital/payload-experiments/admin/rsc'
+import { GoalsCollectionListView as GoalsCollectionListView_2c550ad279d0d663672f8eadfd8fc469 } from '@delmaredigital/payload-experiments/admin/rsc'
 import { RscEntryLexicalCell as RscEntryLexicalCell_44fe37237e0ebf4470c9990d8cb7b07e } from '@payloadcms/richtext-lexical/rsc'
 import { RscEntryLexicalField as RscEntryLexicalField_44fe37237e0ebf4470c9990d8cb7b07e } from '@payloadcms/richtext-lexical/rsc'
 import { LexicalDiffComponent as LexicalDiffComponent_44fe37237e0ebf4470c9990d8cb7b07e } from '@payloadcms/richtext-lexical/rsc'
@@ -23,6 +28,7 @@ import { TwoFactorField as TwoFactorField_aa8e4427b70b37c7820895ace344eb78 } fro
 import { PasskeysField as PasskeysField_b43647e48ab3e028b782c335a88830d2 } from '@delmaredigital/payload-better-auth/components/passkey'
 import { EditWithPuckButton as EditWithPuckButton_d72027e0f0541e23dd1e340e47e71267 } from '@delmaredigital/payload-puck/admin/client'
 import { EditWithPuckCell as EditWithPuckCell_d72027e0f0541e23dd1e340e47e71267 } from '@delmaredigital/payload-puck/admin/client'
+import { LayerUsage as LayerUsage_225f5335eecf54cc4be451723630bab3 } from '@delmaredigital/payload-experiments/admin/client'
 import { LinkToDoc as LinkToDoc_aead06e4cbf6b2620c5c51c9ab283634 } from '@payloadcms/plugin-search/client'
 import { ReindexButton as ReindexButton_aead06e4cbf6b2620c5c51c9ab283634 } from '@payloadcms/plugin-search/client'
 import { FolderTypeField as FolderTypeField_2b8867833a34864a02ddf429b0728a40 } from '@payloadcms/next/client'
@@ -35,12 +41,19 @@ import { default as default_116afe01689361f25bab019beee1ee0a } from '@/component
 import { LoginViewWrapperWithPasskey as LoginViewWrapperWithPasskey_32122ff130abf1886fc6ac22c8c20952 } from '@delmaredigital/payload-better-auth/components/login-passkey'
 import { ApiKeysView as ApiKeysView_6234f869b6abd89bf631f5883bc67bd5 } from '@delmaredigital/payload-better-auth/rsc/api-key'
 import { PuckEditorView as PuckEditorView_3b27b37268b8e78cccc06ea6de889aa6 } from '@delmaredigital/payload-puck/rsc'
+import { ExperimentsRootView as ExperimentsRootView_2c550ad279d0d663672f8eadfd8fc469 } from '@delmaredigital/payload-experiments/admin/rsc'
 import { PageTreeView as PageTreeView_05df9824c06b5116cee652a5b2bbd184 } from '@delmaredigital/payload-page-tree/rsc'
 import { CollectionCards as CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1 } from '@payloadcms/next/rsc'
+import { TestsSurface as TestsSurface_225f5335eecf54cc4be451723630bab3 } from '@delmaredigital/payload-experiments/admin/client'
 import { VercelBlobClientUploadHandler as VercelBlobClientUploadHandler_16c82c5e25f430251a3e3ba57219ff4e } from '@payloadcms/storage-vercel-blob/client'
 
 /** @type import('payload').ImportMap */
 export const importMap = {
+  "@delmaredigital/payload-experiments/admin/rsc#CollectionEditRedirect": CollectionEditRedirect_2c550ad279d0d663672f8eadfd8fc469,
+  "@delmaredigital/payload-experiments/admin/rsc#TestsCollectionListView": TestsCollectionListView_2c550ad279d0d663672f8eadfd8fc469,
+  "@delmaredigital/payload-experiments/admin/client#MetricSourceSelect": MetricSourceSelect_225f5335eecf54cc4be451723630bab3,
+  "@delmaredigital/payload-experiments/admin/rsc#GoalEditRedirect": GoalEditRedirect_2c550ad279d0d663672f8eadfd8fc469,
+  "@delmaredigital/payload-experiments/admin/rsc#GoalsCollectionListView": GoalsCollectionListView_2c550ad279d0d663672f8eadfd8fc469,
   "@payloadcms/richtext-lexical/rsc#RscEntryLexicalCell": RscEntryLexicalCell_44fe37237e0ebf4470c9990d8cb7b07e,
   "@payloadcms/richtext-lexical/rsc#RscEntryLexicalField": RscEntryLexicalField_44fe37237e0ebf4470c9990d8cb7b07e,
   "@payloadcms/richtext-lexical/rsc#LexicalDiffComponent": LexicalDiffComponent_44fe37237e0ebf4470c9990d8cb7b07e,
@@ -66,6 +79,7 @@ export const importMap = {
   "@delmaredigital/payload-better-auth/components/passkey#PasskeysField": PasskeysField_b43647e48ab3e028b782c335a88830d2,
   "@delmaredigital/payload-puck/admin/client#EditWithPuckButton": EditWithPuckButton_d72027e0f0541e23dd1e340e47e71267,
   "@delmaredigital/payload-puck/admin/client#EditWithPuckCell": EditWithPuckCell_d72027e0f0541e23dd1e340e47e71267,
+  "@delmaredigital/payload-experiments/admin/client#LayerUsage": LayerUsage_225f5335eecf54cc4be451723630bab3,
   "@payloadcms/plugin-search/client#LinkToDoc": LinkToDoc_aead06e4cbf6b2620c5c51c9ab283634,
   "@payloadcms/plugin-search/client#ReindexButton": ReindexButton_aead06e4cbf6b2620c5c51c9ab283634,
   "@payloadcms/next/client#FolderTypeField": FolderTypeField_2b8867833a34864a02ddf429b0728a40,
@@ -78,7 +92,9 @@ export const importMap = {
   "@delmaredigital/payload-better-auth/components/login-passkey#LoginViewWrapperWithPasskey": LoginViewWrapperWithPasskey_32122ff130abf1886fc6ac22c8c20952,
   "@delmaredigital/payload-better-auth/rsc/api-key#ApiKeysView": ApiKeysView_6234f869b6abd89bf631f5883bc67bd5,
   "@delmaredigital/payload-puck/rsc#PuckEditorView": PuckEditorView_3b27b37268b8e78cccc06ea6de889aa6,
+  "@delmaredigital/payload-experiments/admin/rsc#ExperimentsRootView": ExperimentsRootView_2c550ad279d0d663672f8eadfd8fc469,
   "@delmaredigital/payload-page-tree/rsc#PageTreeView": PageTreeView_05df9824c06b5116cee652a5b2bbd184,
   "@payloadcms/next/rsc#CollectionCards": CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1,
+  "@delmaredigital/payload-experiments/admin/client#TestsSurface": TestsSurface_225f5335eecf54cc4be451723630bab3,
   "@payloadcms/storage-vercel-blob/client#VercelBlobClientUploadHandler": VercelBlobClientUploadHandler_16c82c5e25f430251a3e3ba57219ff4e
 }

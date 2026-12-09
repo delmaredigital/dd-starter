@@ -1,6 +1,7 @@
 import * as migration_20260821_154149 from './20260821_154149';
 import * as migration_20261022_152109_ba_1_7_3_account_issuer_optional from './20261022_152109_ba_1_7_3_account_issuer_optional';
 import * as migration_20261209_195503_payload_3_94 from './20261209_195503_payload_3_94';
+import * as migration_20261209_195620_experiments from './20261209_195620_experiments';
 
 export const migrations = [
   {
@@ -16,6 +17,11 @@ export const migrations = [
   {
     up: migration_20261209_195503_payload_3_94.up,
     down: migration_20261209_195503_payload_3_94.down,
-    name: '20261209_195503_payload_3_94'
+    name: '20261209_195503_payload_3_94',
+  },
+  {
+    up: migration_20261209_195620_experiments.up,
+    down: migration_20261209_195620_experiments.down,
+    name: '20261209_195620_experiments'
   },
 ];

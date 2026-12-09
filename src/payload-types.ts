@@ -67,6 +67,8 @@ export interface Config {
   };
   blocks: {};
   collections: {
+    'xp-experiments': XpExperiment;
+    'xp-metrics': XpMetric;
     posts: Post;
     media: Media;
     users: User;
@@ -78,6 +80,13 @@ export interface Config {
     apikeys: Apikey;
     passkeys: Passkey;
     pages: Page;
+    'xp-phases': XpPhase;
+    'xp-layers': XpLayer;
+    'xp-events': XpEvent;
+    'xp-identities': XpIdentity;
+    'xp-results-snapshots': XpResultsSnapshot;
+    'xp-cohort-members': XpCohortMember;
+    'xp-cohorts': XpCohort;
     redirects: Redirect;
     search: Search;
     'payload-kv': PayloadKv;
@@ -93,6 +102,8 @@ export interface Config {
     };
   };
   collectionsSelect: {
+    'xp-experiments': XpExperimentsSelect<false> | XpExperimentsSelect<true>;
+    'xp-metrics': XpMetricsSelect<false> | XpMetricsSelect<true>;
     posts: PostsSelect<false> | PostsSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
@@ -104,6 +115,13 @@ export interface Config {
     apikeys: ApikeysSelect<false> | ApikeysSelect<true>;
     passkeys: PasskeysSelect<false> | PasskeysSelect<true>;
     pages: PagesSelect<false> | PagesSelect<true>;
+    'xp-phases': XpPhasesSelect<false> | XpPhasesSelect<true>;
+    'xp-layers': XpLayersSelect<false> | XpLayersSelect<true>;
+    'xp-events': XpEventsSelect<false> | XpEventsSelect<true>;
+    'xp-identities': XpIdentitiesSelect<false> | XpIdentitiesSelect<true>;
+    'xp-results-snapshots': XpResultsSnapshotsSelect<false> | XpResultsSnapshotsSelect<true>;
+    'xp-cohort-members': XpCohortMembersSelect<false> | XpCohortMembersSelect<true>;
+    'xp-cohorts': XpCohortsSelect<false> | XpCohortsSelect<true>;
     redirects: RedirectsSelect<false> | RedirectsSelect<true>;
     search: SearchSelect<false> | SearchSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
@@ -120,10 +138,12 @@ export interface Config {
   globals: {
     header: Header;
     footer: Footer;
+    'xp-state': XpState;
   };
   globalsSelect: {
     header: HeaderSelect<false> | HeaderSelect<true>;
     footer: FooterSelect<false> | FooterSelect<true>;
+    'xp-state': XpStateSelect<false> | XpStateSelect<true>;
   };
   locale: null;
   widgets: {
@@ -158,6 +178,217 @@ export interface UserAuthOperations {
     email: string;
     password: string;
   };
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "xp-experiments".
+ */
+export interface XpExperiment {
+  id: number;
+  status: 'draft' | 'running' | 'paused' | 'stopped' | 'decided' | 'archived';
+  name: string;
+  slug: string;
+  hypothesis?: string | null;
+  kind: 'block' | 'page' | 'flag' | 'code';
+  pageCollection?: string | null;
+  flagPoint?: string | null;
+  exposurePolicy: 'render' | 'viewport' | 'pageview' | 'manual';
+  unitType: 'visitor' | 'user';
+  allocation: number;
+  layer?: (number | null) | XpLayer;
+  targeting?:
+    | {
+        kind: 'attribute' | 'cohort';
+        attribute?: string | null;
+        op?: ('eq' | 'neq' | 'in' | 'nin' | 'contains' | 'gt' | 'gte' | 'lt' | 'lte') | null;
+        value?:
+          | {
+              [k: string]: unknown;
+            }
+          | unknown[]
+          | string
+          | number
+          | boolean
+          | null;
+        sourceExperiment?: (number | null) | XpExperiment;
+        sourcePhase?: number | null;
+        arms?: ('control' | 'variantA' | 'variantB' | 'variantC' | 'holdout')[] | null;
+        goalMetric?: (number | null) | XpMetric;
+        goalCompleted?: ('completed' | 'notCompleted') | null;
+        include?: boolean | null;
+        id?: string | null;
+      }[]
+    | null;
+  arms: {
+    key: 'control' | 'variantA' | 'variantB' | 'variantC' | 'holdout';
+    label: string;
+    weight: number;
+    kind: 'control' | 'variant' | 'holdout';
+    slot?: ('control' | 'variantA' | 'variantB' | 'variantC') | null;
+    params?:
+      | {
+          [k: string]: unknown;
+        }
+      | unknown[]
+      | string
+      | number
+      | boolean
+      | null;
+    pageTarget?: string | null;
+    id?: string | null;
+  }[];
+  metrics?: {
+    primary?: (number | null) | XpMetric;
+    secondary?: (number | XpMetric)[] | null;
+    guardrails?: (number | XpMetric)[] | null;
+  };
+  analysis?: {
+    method?: ('sequential' | 'bayesian') | null;
+    cuped?: ('auto' | 'off') | null;
+    minExposuresPerArm?: number | null;
+    plannedDurationDays?: number | null;
+    attributionWindowHours?: number | null;
+    sequentialTuningParameter?: number | null;
+    reachPerDay?: number | null;
+  };
+  schedule?: {
+    startAt?: string | null;
+    endAt?: string | null;
+    timeZone?: string | null;
+    windows?:
+      | {
+          days:
+            | {
+                [k: string]: unknown;
+              }
+            | unknown[]
+            | string
+            | number
+            | boolean
+            | null;
+          from: string;
+          to: string;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  layerSlices?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  phase?: number | null;
+  seed?: string | null;
+  startedAt?: string | null;
+  stoppedAt?: string | null;
+  pausedAt?: string | null;
+  decidedAt?: string | null;
+  archivedAt?: string | null;
+  claimFrom?: string | null;
+  claimTo?: string | null;
+  pausedBy?: string | null;
+  pauseReason?: string | null;
+  decision?: {
+    winnerArm?: string | null;
+    verdictCode?: string | null;
+    note?: string | null;
+    decidedBy?: string | null;
+    snapshotId?: string | null;
+    discardedAt?: string | null;
+    contentReport?:
+      | {
+          [k: string]: unknown;
+        }
+      | unknown[]
+      | string
+      | number
+      | boolean
+      | null;
+    holdoutReleasedAt?: string | null;
+    pagesReleasedAt?: string | null;
+    pagesReleasedBy?: string | null;
+  };
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "xp-layers".
+ */
+export interface XpLayer {
+  id: number;
+  /**
+   * Give this test group a name people will recognize.
+   */
+  name: string;
+  /**
+   * Use a unique short name for code that refers to this group.
+   */
+  slug: string;
+  /**
+   * Choose whether tests in this group count visitors or signed-in users.
+   */
+  unitType: 'visitor' | 'user';
+  /**
+   * Explain when people should use this test group.
+   */
+  description?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "xp-metrics".
+ */
+export interface XpMetric {
+  id: number;
+  /**
+   * Give this goal a name people will recognize.
+   */
+  name: string;
+  /**
+   * Use a unique short name for code that refers to this goal.
+   */
+  slug: string;
+  /**
+   * Choose the outcome this goal measures.
+   */
+  source: string;
+  /**
+   * Choose whether a higher or lower result is better.
+   */
+  direction: 'increase' | 'decrease';
+  /**
+   * Count outcomes during this many hours after someone sees a version.
+   */
+  attributionWindowHours?: number | null;
+  /**
+   * Limit unusually large amounts when comparing results while keeping totals in full.
+   */
+  capping?: {
+    /**
+     * Choose whether the limit comes from past amounts or a fixed amount.
+     */
+    type?: ('percentile' | 'absolute') | null;
+    /**
+     * For past amounts, enter how much of the usual range to keep, such as 0.99 to limit only the largest 1%; or enter a fixed amount.
+     */
+    value?: number | null;
+  };
+  /**
+   * Wait until each version has at least this many people who completed the goal before showing a result.
+   */
+  minSampleSize?: number | null;
+  /**
+   * When this goal is a safety check, warn if it gets worse by this fraction, such as 0.05 for 5%.
+   */
+  guardrailThreshold?: number | null;
+  updatedAt: string;
+  createdAt: string;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -635,6 +866,238 @@ export interface Passkey {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "xp-phases".
+ */
+export interface XpPhase {
+  id: number;
+  experiment?: (number | null) | XpExperiment;
+  phase: number;
+  phaseKind: 'test' | 'rollout';
+  startedAt: string;
+  endedAt?: string | null;
+  seed: string;
+  arms?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  allocation?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  allocationChanges?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  targeting?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  metricDefinitions?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  analysis?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  placementDocs?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  contentChanges?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  pauses?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  schedule?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  scheduleChanges?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "xp-events".
+ */
+export interface XpEvent {
+  id: number;
+  type: 'exposure' | 'conversion' | 'arm-mismatch';
+  experiment?: (number | null) | XpExperiment;
+  phase?: number | null;
+  arm?: string | null;
+  unitId: string;
+  unitType: 'visitor' | 'user';
+  userId?: string | null;
+  eventName?: string | null;
+  value?: number | null;
+  ts: string;
+  dimensions?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  attributes?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  dedupeKey: string;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "xp-identities".
+ */
+export interface XpIdentity {
+  id: number;
+  anonymousId: string;
+  userId: string;
+  linkedAt: string;
+  verifiedAt?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "xp-results-snapshots".
+ */
+export interface XpResultsSnapshot {
+  id: number;
+  experiment?: (number | null) | XpExperiment;
+  phase: number;
+  computedAt: string;
+  window:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  snapshot:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "xp-cohort-members".
+ */
+export interface XpCohortMember {
+  id: number;
+  cohortKey: string;
+  unitId: string;
+  builtAt: string;
+  enteredAt: string;
+  exitedAt?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "xp-cohorts".
+ */
+export interface XpCohort {
+  id: number;
+  cohortKey: string;
+  rule:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  state: 'ready';
+  closed?: boolean | null;
+  members: number;
+  builtAt: string;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "redirects".
  */
 export interface Redirect {
@@ -799,6 +1262,14 @@ export interface PayloadLockedDocument {
   id: number;
   document?:
     | ({
+        relationTo: 'xp-experiments';
+        value: number | XpExperiment;
+      } | null)
+    | ({
+        relationTo: 'xp-metrics';
+        value: number | XpMetric;
+      } | null)
+    | ({
         relationTo: 'posts';
         value: number | Post;
       } | null)
@@ -841,6 +1312,34 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'pages';
         value: number | Page;
+      } | null)
+    | ({
+        relationTo: 'xp-phases';
+        value: number | XpPhase;
+      } | null)
+    | ({
+        relationTo: 'xp-layers';
+        value: number | XpLayer;
+      } | null)
+    | ({
+        relationTo: 'xp-events';
+        value: number | XpEvent;
+      } | null)
+    | ({
+        relationTo: 'xp-identities';
+        value: number | XpIdentity;
+      } | null)
+    | ({
+        relationTo: 'xp-results-snapshots';
+        value: number | XpResultsSnapshot;
+      } | null)
+    | ({
+        relationTo: 'xp-cohort-members';
+        value: number | XpCohortMember;
+      } | null)
+    | ({
+        relationTo: 'xp-cohorts';
+        value: number | XpCohort;
       } | null)
     | ({
         relationTo: 'redirects';
@@ -895,6 +1394,132 @@ export interface PayloadMigration {
   batch?: number | null;
   updatedAt: string;
   createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "xp-experiments_select".
+ */
+export interface XpExperimentsSelect<T extends boolean = true> {
+  status?: T;
+  name?: T;
+  slug?: T;
+  hypothesis?: T;
+  kind?: T;
+  pageCollection?: T;
+  flagPoint?: T;
+  exposurePolicy?: T;
+  unitType?: T;
+  allocation?: T;
+  layer?: T;
+  targeting?:
+    | T
+    | {
+        kind?: T;
+        attribute?: T;
+        op?: T;
+        value?: T;
+        sourceExperiment?: T;
+        sourcePhase?: T;
+        arms?: T;
+        goalMetric?: T;
+        goalCompleted?: T;
+        include?: T;
+        id?: T;
+      };
+  arms?:
+    | T
+    | {
+        key?: T;
+        label?: T;
+        weight?: T;
+        kind?: T;
+        slot?: T;
+        params?: T;
+        pageTarget?: T;
+        id?: T;
+      };
+  metrics?:
+    | T
+    | {
+        primary?: T;
+        secondary?: T;
+        guardrails?: T;
+      };
+  analysis?:
+    | T
+    | {
+        method?: T;
+        cuped?: T;
+        minExposuresPerArm?: T;
+        plannedDurationDays?: T;
+        attributionWindowHours?: T;
+        sequentialTuningParameter?: T;
+        reachPerDay?: T;
+      };
+  schedule?:
+    | T
+    | {
+        startAt?: T;
+        endAt?: T;
+        timeZone?: T;
+        windows?:
+          | T
+          | {
+              days?: T;
+              from?: T;
+              to?: T;
+              id?: T;
+            };
+      };
+  layerSlices?: T;
+  phase?: T;
+  seed?: T;
+  startedAt?: T;
+  stoppedAt?: T;
+  pausedAt?: T;
+  decidedAt?: T;
+  archivedAt?: T;
+  claimFrom?: T;
+  claimTo?: T;
+  pausedBy?: T;
+  pauseReason?: T;
+  decision?:
+    | T
+    | {
+        winnerArm?: T;
+        verdictCode?: T;
+        note?: T;
+        decidedBy?: T;
+        snapshotId?: T;
+        discardedAt?: T;
+        contentReport?: T;
+        holdoutReleasedAt?: T;
+        pagesReleasedAt?: T;
+        pagesReleasedBy?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "xp-metrics_select".
+ */
+export interface XpMetricsSelect<T extends boolean = true> {
+  name?: T;
+  slug?: T;
+  source?: T;
+  direction?: T;
+  attributionWindowHours?: T;
+  capping?:
+    | T
+    | {
+        type?: T;
+        value?: T;
+      };
+  minSampleSize?: T;
+  guardrailThreshold?: T;
+  updatedAt?: T;
+  createdAt?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1204,6 +1829,116 @@ export interface PagesSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "xp-phases_select".
+ */
+export interface XpPhasesSelect<T extends boolean = true> {
+  experiment?: T;
+  phase?: T;
+  phaseKind?: T;
+  startedAt?: T;
+  endedAt?: T;
+  seed?: T;
+  arms?: T;
+  allocation?: T;
+  allocationChanges?: T;
+  targeting?: T;
+  metricDefinitions?: T;
+  analysis?: T;
+  placementDocs?: T;
+  contentChanges?: T;
+  pauses?: T;
+  schedule?: T;
+  scheduleChanges?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "xp-layers_select".
+ */
+export interface XpLayersSelect<T extends boolean = true> {
+  name?: T;
+  slug?: T;
+  unitType?: T;
+  description?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "xp-events_select".
+ */
+export interface XpEventsSelect<T extends boolean = true> {
+  type?: T;
+  experiment?: T;
+  phase?: T;
+  arm?: T;
+  unitId?: T;
+  unitType?: T;
+  userId?: T;
+  eventName?: T;
+  value?: T;
+  ts?: T;
+  dimensions?: T;
+  attributes?: T;
+  dedupeKey?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "xp-identities_select".
+ */
+export interface XpIdentitiesSelect<T extends boolean = true> {
+  anonymousId?: T;
+  userId?: T;
+  linkedAt?: T;
+  verifiedAt?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "xp-results-snapshots_select".
+ */
+export interface XpResultsSnapshotsSelect<T extends boolean = true> {
+  experiment?: T;
+  phase?: T;
+  computedAt?: T;
+  window?: T;
+  snapshot?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "xp-cohort-members_select".
+ */
+export interface XpCohortMembersSelect<T extends boolean = true> {
+  cohortKey?: T;
+  unitId?: T;
+  builtAt?: T;
+  enteredAt?: T;
+  exitedAt?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "xp-cohorts_select".
+ */
+export interface XpCohortsSelect<T extends boolean = true> {
+  cohortKey?: T;
+  rule?: T;
+  state?: T;
+  closed?: T;
+  members?: T;
+  builtAt?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "redirects_select".
  */
 export interface RedirectsSelect<T extends boolean = true> {
@@ -1382,6 +2117,43 @@ export interface Footer {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "xp-state".
+ */
+export interface XpState {
+  id: number;
+  revision?: number | null;
+  retiredSlugs?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  manifest?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  flagDefaults?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "header_select".
  */
 export interface HeaderSelect<T extends boolean = true> {
@@ -1422,6 +2194,19 @@ export interface FooterSelect<T extends boolean = true> {
             };
         id?: T;
       };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "xp-state_select".
+ */
+export interface XpStateSelect<T extends boolean = true> {
+  revision?: T;
+  retiredSlugs?: T;
+  manifest?: T;
+  flagDefaults?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;

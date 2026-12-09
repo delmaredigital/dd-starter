@@ -5,7 +5,7 @@ A modern Payload CMS starter template featuring visual page editing, hierarchica
 This template serves as a working demonstration of the `@delmaredigital` plugin ecosystem for Payload CMS.
 
 <p align="center">
-  <a href="https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fdelmaredigital%2Fdd-starter&project-name=my-payload-site&build-command=pnpm%20run%20ci&env=PAYLOAD_SECRET,BETTER_AUTH_SECRET&stores=%5B%7B%22type%22%3A%22integration%22%2C%22protocol%22%3A%22storage%22%2C%22productSlug%22%3A%22neon%22%2C%22integrationSlug%22%3A%22neon%22%7D%2C%7B%22type%22%3A%22blob%22%7D%5D"><img src="https://vercel.com/button" alt="Deploy with Vercel" height="32"></a>
+  <a href="https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fdelmaredigital%2Fdd-starter&project-name=my-payload-site&build-command=pnpm%20run%20ci&env=PAYLOAD_SECRET,BETTER_AUTH_SECRET,XP_SECRET,CRON_SECRET&stores=%5B%7B%22type%22%3A%22integration%22%2C%22protocol%22%3A%22storage%22%2C%22productSlug%22%3A%22neon%22%2C%22integrationSlug%22%3A%22neon%22%7D%2C%7B%22type%22%3A%22blob%22%7D%5D"><img src="https://vercel.com/button" alt="Deploy with Vercel" height="32"></a>
 </p>
 
 ## Included Plugins
@@ -35,6 +35,13 @@ Enhanced authentication using [Better Auth](https://better-auth.com).
 - Two-factor authentication (TOTP)
 - API key management
 - Role-based access control
+
+### [@delmaredigital/payload-experiments](https://plugins.delmaredigital.com/docs/experiments)
+No-code A/B testing with statistics inside the admin.
+
+- **Test block** in the Puck editor (A/B tests category): one slot per version
+- Exposure logging, sequential-safe statistics and plain-English verdicts under **Tests** in the admin
+- Admins are treated as staff, so their visits never count toward results
 
 ## Tech Stack
 
@@ -76,6 +83,8 @@ Required:
 - `POSTGRES_URL` - PostgreSQL connection string
 - `PAYLOAD_SECRET` - Secret for JWT signing (min 32 chars)
 - `BETTER_AUTH_SECRET` - Secret for Better Auth (min 32 chars)
+- `XP_SECRET` - Signs A/B test visitor cookies (min 32 chars, keep stable)
+- `CRON_SECRET` - Bearer token for the scheduled routes (experiment results, rate-limit cleanup, jobs)
 
 Optional:
 - `BLOB_READ_WRITE_TOKEN` - Vercel Blob storage token
@@ -151,6 +160,16 @@ This template is ready to deploy to Vercel:
 
 The `ci` script runs migrations before building, which is required for production deployments.
 
+`vercel.json` schedules three routes ([Vercel Schedules](https://vercel.com/docs/schedules)), all of which require `Authorization: Bearer $CRON_SECRET`:
+
+| Route | Schedule | Purpose |
+|-------|----------|---------|
+| `/api/payload-jobs/run` | daily | Payload jobs queue (scheduled publishing) |
+| `/api/cron/xp-results` | hourly | Computes A/B test results |
+| `/api/cron/xp-limits-cleanup` | daily | Deletes expired experiment rate-limit rows |
+
+On other hosts, call them from your own scheduler. The experiment rate limiter keys on Vercel's `x-vercel-forwarded-for` header; behind another proxy, update `addressBucket` in `src/experiments/rateLimit.ts` to read your trusted proxy's client-address header.
+
 ## Database Migrations
 
 The project uses **push mode** in development, which automatically syncs schema changes.
@@ -161,6 +180,8 @@ For production, migrations are created once and included in the repository. If y
 # Create a new migration
 pnpm payload migrate:create
 ```
+
+The experiment rate limiter's table lives in its own Postgres schema (`xp_host`), created by a migration. Keep host-owned tables out of `public`: push mode introspects that schema and fails on (or tries to drop) tables Payload doesn't know.
 
 ## License
 

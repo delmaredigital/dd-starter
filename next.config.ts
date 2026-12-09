@@ -30,6 +30,8 @@ const nextConfig: NextConfig = {
     return webpackConfig
   },
   reactStrictMode: true,
+  // payload-experiments: lets the proxy tell App Router navigations from prefetches.
+  skipProxyUrlNormalize: true,
   redirects,
 }
 

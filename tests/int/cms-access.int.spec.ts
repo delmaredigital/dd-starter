@@ -242,6 +242,38 @@ describe.each(identities)('as %s', (identity) => {
       }
     })
   })
+  // payload-experiments: only admins manage tests (access.manage = isAdmin).
+  describe.each([
+    'xp-experiments',
+    'xp-metrics',
+    'xp-phases',
+    'xp-layers',
+    'xp-events',
+    'xp-identities',
+    'xp-results-snapshots',
+    'xp-cohort-members',
+    'xp-cohorts',
+  ] as const)('%s collection', (slug) => {
+    it(`${isAdmin ? 'grants' : 'denies'} read and ${isAdmin ? 'may grant' : 'denies'} writes`, async () => {
+      const req = await localReq(identity)
+      const access = payload.collections[slug].config.access
+      expect(Boolean(await access.read({ req })), `${slug}.read`).toBe(isAdmin)
+      if (!isAdmin) {
+        for (const operation of ['create', 'update', 'delete'] as const) {
+          expect(await access[operation]({ req }), `${slug}.${operation}`).toBe(false)
+        }
+      }
+    })
+  })
+
+  describe('xp-state global', () => {
+    it(`${isAdmin ? 'grants' : 'denies'} read`, async () => {
+      const req = await localReq(identity)
+      const access = payload.globals.config.find((g) => g.slug === 'xp-state')!.access
+      expect(Boolean(await access.read!({ req }))).toBe(isAdmin)
+      if (!isAdmin) expect(Boolean(await access.update!({ req }))).toBe(false)
+    })
+  })
 })
 
 describe('page-tree endpoints', () => {
@@ -260,6 +292,44 @@ describe('page-tree endpoints', () => {
     for (const endpoint of endpoints()) {
       const res = await endpoint.handler(req)
       expect(res?.status, endpoint.path).toBe(status)
+    }
+  })
+})
+
+describe('experiments endpoints', () => {
+  // POST /xp/events is the public, rate-limited browser beacon; every other
+  // endpoint is for test managers (admins) only.
+  const endpoints = () =>
+    payload.config.endpoints.filter((e) => e.path.startsWith('/xp/') && e.path !== '/xp/events')
+
+  it('are registered', () => {
+    expect(endpoints().length).toBeGreaterThan(0)
+  })
+
+  it.each(['anonymous', 'user'] as const)('reject %s', async (identity) => {
+    const statuses: Record<string, number | undefined> = {}
+    for (const endpoint of endpoints()) {
+      const req = await localReq(identity)
+      req.json = async () => ({})
+      req.routeParams = { id: '1' }
+      const res = await endpoint.handler(req)
+      statuses[`${endpoint.method} ${endpoint.path}`] = res?.status
+    }
+    for (const [key, status] of Object.entries(statuses)) {
+      expect([401, 403], key).toContain(status)
+    }
+  })
+})
+
+describe('experiments cron routes', () => {
+  it.each([
+    ['xp-results', () => import('@/app/api/cron/xp-results/route')],
+    ['xp-limits-cleanup', () => import('@/app/api/cron/xp-limits-cleanup/route')],
+  ] as const)('%s rejects requests without the cron secret', async (_name, load) => {
+    const { GET } = await load()
+    for (const authorization of [undefined, 'Bearer wrong', 'Bearer undefined']) {
+      const res = await GET(new Request('http://localhost/', { headers: authorization ? { authorization } : {} }))
+      expect(res.status).toBe(401)
     }
   })
 })

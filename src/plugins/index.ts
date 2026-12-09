@@ -16,6 +16,9 @@ import {
 } from '@delmaredigital/payload-better-auth'
 import { betterAuthOptions } from '@/lib/auth/config'
 import { betterAuth } from 'better-auth'
+import { createExperimentsPlugin } from '@delmaredigital/payload-experiments'
+import { serverRuntime } from '@/experiments/serverRuntime'
+import { allowExperimentEvents } from '@/experiments/rateLimit'
 
 import { Page, Post } from '@/payload-types'
 import { getServerSideURL } from '@/utilities/getURL'
@@ -92,7 +95,21 @@ export const plugins: Plugin[] = [
     layouts: puckLayoutOptions,
     // Built by 'build:puck-css' (Tailwind CLI) into public/ — same URL in dev
     // and production.
-    editorStylesheets: ['/puck-editor-styles.css'],
+    // The experiments Test block's editor styles are copied there by the same
+    // script, from the package (re-copied on every dev/build).
+    editorStylesheets: ['/puck-editor-styles.css', '/xp-puck-editor.css'],
+  }),
+  // A/B testing - Test blocks in Puck pages, results in the admin.
+  // Only admins create, run and read tests.
+  createExperimentsPlugin({
+    runtime: serverRuntime,
+    access: { manage: ({ req }) => isAdmin(req.user) },
+    attributeKeys: { staff: { type: 'boolean' } },
+    events: {
+      rateLimit: allowExperimentEvents,
+      origin: getServerSideURL(),
+    },
+    puck: { enabled: true, collections: ['pages'] },
   }),
   // Page Tree - hierarchical URL management (runs after Puck creates Pages)
   pageTreePlugin({

@@ -10,9 +10,7 @@ import React, { cache } from 'react'
 import { generateMeta } from '@/utilities/generateMeta'
 import PageClient from './page.client'
 import { LivePreviewListener } from '@/components/LivePreviewListener'
-import { HybridPageRenderer, type HybridPageData } from '@delmaredigital/payload-puck/render'
-import { puckServerConfig } from '@/puck/config.server'
-import { puckRenderLayouts } from '@/lib/puck/render-layouts'
+import { PuckPage } from '@/components/PuckPage'
 
 export async function generateStaticParams() {
   const payload = await getPayload({ config: configPromise })
@@ -66,16 +64,7 @@ export default async function Page({ params: paramsPromise }: Args) {
 
       {draft && <LivePreviewListener />}
 
-      <HybridPageRenderer
-        page={page as unknown as HybridPageData}
-        config={puckServerConfig}
-        layouts={puckRenderLayouts}
-        legacyRenderer={() => (
-          <div className="container py-16">
-            <p>This page uses a legacy format. Please edit it in the Puck editor to update.</p>
-          </div>
-        )}
-      />
+      <PuckPage page={page} path={url} draft={draft} />
     </article>
   )
 }

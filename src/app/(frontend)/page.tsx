@@ -11,9 +11,7 @@ import Link from 'next/link'
 import { generateMeta } from '@/utilities/generateMeta'
 import PageClient from './[slug]/page.client'
 import { LivePreviewListener } from '@/components/LivePreviewListener'
-import { HybridPageRenderer, type HybridPageData } from '@delmaredigital/payload-puck/render'
-import { puckServerConfig } from '@/puck/config.server'
-import { puckRenderLayouts } from '@/lib/puck/render-layouts'
+import { PuckPage } from '@/components/PuckPage'
 
 export default async function HomePage() {
   const { isEnabled: draft } = await draftMode()
@@ -35,16 +33,7 @@ export default async function HomePage() {
 
       {draft && <LivePreviewListener />}
 
-      <HybridPageRenderer
-        page={page as unknown as HybridPageData}
-        config={puckServerConfig}
-        layouts={puckRenderLayouts}
-        legacyRenderer={() => (
-          <div className="container py-16">
-            <p>This page uses a legacy format. Please edit it in the Puck editor to update.</p>
-          </div>
-        )}
-      />
+      <PuckPage page={page} path={url} draft={draft} />
     </article>
   )
 }

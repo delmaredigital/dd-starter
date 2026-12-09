@@ -1,8 +1,20 @@
 {
-  "crons": [
-    {
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "schedules": {
+    "payload-jobs": {
+      "schedule": "0 0 * * *",
       "path": "/api/payload-jobs/run",
-      "schedule": "0 0 * * *"
+      "requestMethod": "GET"
+    },
+    "xp-results": {
+      "schedule": "0 * * * *",
+      "path": "/api/cron/xp-results",
+      "requestMethod": "GET"
+    },
+    "xp-limits-cleanup": {
+      "schedule": "30 3 * * *",
+      "path": "/api/cron/xp-limits-cleanup",
+      "requestMethod": "GET"
     }
-  ]
+  }
 }

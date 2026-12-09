@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "public/xp-puck-editor.css"
+        ],
+        "createdAt": "2026-12-07T18:46:51.279Z",
+        "reason": "Claude: generated, gitignored copy of @delmaredigital/payload-experiments puck/editor.css made by build:puck-css; edits are overwritten on every build, so design changes belong in the plugin repo"
+      }
+    ]
+  }
+}

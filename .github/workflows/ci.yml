@@ -38,6 +38,7 @@ jobs:
       NEXT_PUBLIC_APP_URL: http://localhost:3000
       PREVIEW_SECRET: ci-only-preview-secret
       CRON_SECRET: ci-only-cron-secret
+      XP_SECRET: ci-only-experiments-secret-with-at-least-32-chars
 
     steps:
       - uses: actions/checkout@v7

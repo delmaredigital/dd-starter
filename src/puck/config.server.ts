@@ -5,7 +5,8 @@
  * All components are server-safe (no 'use client' directive, no React hooks).
  */
 
-import { baseConfig } from '@delmaredigital/payload-puck/config'
+import { baseConfig, extendConfig } from '@delmaredigital/payload-puck/config'
+import { experimentsPuck } from '@delmaredigital/payload-experiments/puck'
 
 /**
  * Server-safe base configuration
@@ -27,4 +28,8 @@ import { baseConfig } from '@delmaredigital/payload-puck/config'
  *   },
  * })
  */
-export const puckServerConfig = baseConfig
+export const puckServerConfig = extendConfig({
+  base: baseConfig,
+  // payload-experiments: renders the Test block (A/B tests category).
+  integrations: [experimentsPuck()],
+})
