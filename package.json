@@ -31,10 +31,10 @@
   "dependencies": {
     "@better-auth/api-key": "^1.7.30",
     "@better-auth/passkey": "^1.7.30",
-    "@delmaredigital/payload-better-auth": "^0.14.3",
+    "@delmaredigital/payload-better-auth": "^0.14.4",
     "@delmaredigital/payload-experiments": "^0.5.4",
     "@delmaredigital/payload-page-tree": "^0.4.1",
-    "@delmaredigital/payload-puck": "^0.12.6",
+    "@delmaredigital/payload-puck": "^0.12.7",
     "@payloadcms/admin-bar": "^3.94.2",
     "@payloadcms/db-postgres": "^3.94.2",
     "@payloadcms/live-preview-react": "^3.94.2",
