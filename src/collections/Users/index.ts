@@ -1,5 +1,5 @@
 import type { CollectionConfig } from 'payload'
-import { betterAuthStrategy } from '@delmaredigital/payload-better-auth'
+import { betterAuthStrategy, canUpdateOwnFields } from '@delmaredigital/payload-better-auth'
 
 export const Users: CollectionConfig = {
   slug: 'users',
@@ -12,11 +12,8 @@ export const Users: CollectionConfig = {
     admin: ({ req }) => req.user?.role === 'admin',
     create: ({ req }) => req.user?.role === 'admin',
     delete: ({ req }) => req.user?.role === 'admin',
-    update: ({ req }) => {
-      if (!req.user) return false
-      if (req.user.role === 'admin') return true
-      return { id: { equals: req.user.id } }
-    },
+    // Not the whole record: anyone who may sign up could set `email` and `emailVerified` themselves
+    update: canUpdateOwnFields({ allowedFields: ['name', 'image'] }),
   },
   admin: {
     defaultColumns: ['name', 'email'],

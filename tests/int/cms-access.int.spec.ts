@@ -276,6 +276,35 @@ describe.each(identities)('as %s', (identity) => {
   })
 })
 
+describe('own account', () => {
+  const change = (data: Partial<User>) =>
+    payload.update({ collection: 'users', id: actors.user!.id, data, user: actors.user, overrideAccess: false })
+
+  it('lets a user change their name', async () => {
+    await expect(change({ name: `${prefix}-renamed` })).resolves.toBeDefined()
+  })
+
+  it.each([
+    ['role', { role: 'admin' }],
+    ['email', { email: `${prefix}-other@example.com` }],
+    ['emailVerified', { emailVerified: true }],
+  ] as const)('refuses a change of %s', async (_field, data) => {
+    await expect(change(data)).rejects.toMatchObject({ status: 403 })
+  })
+
+  it('refuses a change to someone else', async () => {
+    await expect(
+      payload.update({
+        collection: 'users',
+        id: actors.admin!.id,
+        data: { name: 'changed' },
+        user: actors.user,
+        overrideAccess: false,
+      }),
+    ).rejects.toMatchObject({ status: 403 })
+  })
+})
+
 describe('page-tree endpoints', () => {
   const endpoints = () => payload.config.endpoints.filter((e) => e.path.startsWith('/page-tree/'))
 
