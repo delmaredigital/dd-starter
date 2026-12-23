@@ -1,13 +1,15 @@
-version: '3'
-
 services:
   postgres:
-    image: postgres
+    image: postgres:17
+    # No password, so only this computer may connect
     ports:
-      - '54320:5432'
+      - '127.0.0.1:54320:5432'
     environment:
       POSTGRES_USER: postgres
-      POSTGRES_DB: your-database-name # THIS MUST MATCH YOUR DB NAME IN .env
+      POSTGRES_DB: dd_starter
       POSTGRES_HOST_AUTH_METHOD: trust
-    env_file:
-      - .env
+    volumes:
+      - postgres:/var/lib/postgresql/data
+
+volumes:
+  postgres:

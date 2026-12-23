@@ -30,6 +30,8 @@ const nextConfig: NextConfig = {
     return webpackConfig
   },
   reactStrictMode: true,
+  // Set by the Dockerfile
+  output: process.env.NEXT_OUTPUT === 'standalone' ? 'standalone' : undefined,
   // payload-experiments: lets the proxy tell App Router navigations from prefetches.
   skipProxyUrlNormalize: true,
   redirects,
