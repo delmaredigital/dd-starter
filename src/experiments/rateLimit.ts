@@ -28,6 +28,8 @@ pool.on('error', () => console.error('Experiment database connection lost'))
  */
 function addressBucket(headers: Headers): string | undefined {
   const address = headers.get('x-vercel-forwarded-for')?.trim()
+  // Your own computer sends no address. Without this, tests always show the Original there.
+  if (!address && process.env.NODE_ENV === 'development') return '127.0.0.1'
   if (!address || address.includes('%')) return
   const version = isIP(address)
   if (version === 4) return address
@@ -63,6 +65,25 @@ async function allow(scope: string, bucket: string, maxRequests: number, windowM
     [scope, key, maxRequests, windowMinutes],
   )
   return rowCount === 1
+}
+
+/**
+ * `pnpm dev` updates the database without migrations, so it would never get this table.
+ * Keep it the same as in the `experiments` migration.
+ */
+export async function createRequestLimitsForDevelopment(): Promise<void> {
+  if (process.env.NODE_ENV !== 'development') return
+  await pool.query(`
+    CREATE SCHEMA IF NOT EXISTS xp_host;
+    CREATE TABLE IF NOT EXISTS xp_host.request_limits (
+      scope text NOT NULL,
+      bucket_key text NOT NULL,
+      minute bigint NOT NULL,
+      requests integer NOT NULL,
+      PRIMARY KEY (scope, bucket_key)
+    );
+    CREATE INDEX IF NOT EXISTS request_limits_minute ON xp_host.request_limits (minute);
+  `)
 }
 
 /** Browser-reported exposures and goals: 1,200/min per address, 60/min per visitor or user. */
