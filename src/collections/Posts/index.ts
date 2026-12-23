@@ -205,7 +205,16 @@ export const Posts: CollectionConfig<'posts'> = {
         },
       ],
     },
-    slugField(),
+    slugField({
+      // The page tree writes the slug. Payload's own hook would then remove the slashes between
+      // folders. In a new collection, use a plain text field instead: this one stays because
+      // its checkbox is a column in the database.
+      overrides: (field) => {
+        const checkbox = field.fields[0]
+        if (checkbox && 'hooks' in checkbox) delete checkbox.hooks
+        return field
+      },
+    }),
   ],
   hooks: {
     afterChange: [revalidatePost],

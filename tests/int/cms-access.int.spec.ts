@@ -146,6 +146,34 @@ describe.each(identities)('as %s', (identity) => {
   const isAdmin = identity === 'admin'
   const user = () => actors[identity]
 
+  it.each(['pages', 'posts'] as const)('%s made in a folder keep the folder in their address', async (collection) => {
+    const folder = await payload.create({
+      collection: 'payload-folders',
+      data: { name: prefix, pathSegment: `${prefix}-${collection}` },
+    })
+    const data = { folder: folder.id, puckData: { root: { props: {} }, content: [] } }
+    try {
+      const doc = track(
+        collection,
+        await payload.create({ collection, data: { ...data, title: 'First' }, draft: true, context }),
+      )
+      expect(doc.slug).toBe(`${prefix}-${collection}/first`)
+
+      const untitled = track(collection, await payload.create({ collection, data, draft: true, context }))
+      const titled = await payload.update({
+        collection,
+        id: untitled.id,
+        data: { title: 'Second' },
+        draft: true,
+        context,
+      })
+      expect(titled.slug).toBe(`${prefix}-${collection}/second`)
+    } finally {
+      for (const { collection: type, id } of created.splice(-2)) await payload.delete({ collection: type, id, context })
+      await payload.delete({ collection: 'payload-folders', id: folder.id })
+    }
+  })
+
   describe.each(['pages', 'posts'] as const)('%s', (collection) => {
     it('can read published content', async () => {
       const doc = await payload.findByID({ collection, id: fixtures[collection].published, user: user(), overrideAccess: false })
