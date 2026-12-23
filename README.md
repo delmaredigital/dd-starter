@@ -5,7 +5,7 @@ A modern Payload CMS starter template featuring visual page editing, hierarchica
 This template serves as a working demonstration of the `@delmaredigital` plugin ecosystem for Payload CMS.
 
 <p align="center">
-  <a href="https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fdelmaredigital%2Fdd-starter&project-name=my-payload-site&build-command=pnpm%20run%20ci&env=PAYLOAD_SECRET,BETTER_AUTH_SECRET,XP_SECRET,CRON_SECRET&stores=%5B%7B%22type%22%3A%22integration%22%2C%22protocol%22%3A%22storage%22%2C%22productSlug%22%3A%22neon%22%2C%22integrationSlug%22%3A%22neon%22%7D%2C%7B%22type%22%3A%22blob%22%7D%5D"><img src="https://vercel.com/button" alt="Deploy with Vercel" height="32"></a>
+  <a href="https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fdelmaredigital%2Fdd-starter&project-name=my-payload-site&build-command=pnpm%20run%20ci&env=PAYLOAD_SECRET,BETTER_AUTH_SECRET,XP_SECRET,CRON_SECRET,PREVIEW_SECRET&stores=%5B%7B%22type%22%3A%22integration%22%2C%22protocol%22%3A%22storage%22%2C%22productSlug%22%3A%22neon%22%2C%22integrationSlug%22%3A%22neon%22%7D%2C%7B%22type%22%3A%22blob%22%7D%5D"><img src="https://vercel.com/button" alt="Deploy with Vercel" height="32"></a>
 </p>
 
 ## Included Plugins
@@ -55,9 +55,9 @@ No-code A/B testing with statistics inside the admin.
 
 ### Prerequisites
 
-- Node.js 22.23.4+ (CI and the Dockerfile use Node 26)
+- Node.js 22.23.5+, 24.22.3+ or 26.13.1+ (CI and the Dockerfile use Node 26)
 - pnpm
-- PostgreSQL database
+- PostgreSQL database, or Docker: `docker compose up -d` starts one at `postgresql://postgres@localhost:54320/dd_starter`
 
 ### Installation
 
@@ -85,8 +85,10 @@ Required:
 - `BETTER_AUTH_SECRET` - Secret for Better Auth (min 32 chars)
 - `XP_SECRET` - Signs A/B test visitor cookies (min 32 chars, keep stable)
 - `CRON_SECRET` - Bearer token for the scheduled routes (experiment results, rate-limit cleanup, jobs)
+- `PREVIEW_SECRET` - Protects draft previews; without it, Preview answers 403
 
 Optional:
+- `NEXT_PUBLIC_SERVER_URL` - Public address of the site, such as `https://example.com`. On Vercel it defaults to the production domain
 - `BLOB_READ_WRITE_TOKEN` - Vercel Blob storage token
 - `PUCK_API_KEY` - For Puck AI page generation (from [puckeditor.com](https://puckeditor.com))
 
@@ -128,7 +130,7 @@ Better Auth handles sign-in; Payload's admin panel manages users. Public sign-up
 | `user` | no | no | yes |
 | anonymous | no | no | yes |
 
-The first account created becomes `admin`; every later sign-up is a `user` and cannot set its own role. Drafts, version history, the Page Tree endpoints, the job runner and draft preview are all admin-only. The access helpers live in `src/access/` and the integration tests in `tests/int/cms-access.int.spec.ts` pin this matrix.
+The first account created becomes `admin`; every later sign-up is a `user` and cannot set its own role. Users may change their own name and image; everything else on a user, email included, is for admins. If your site needs no accounts, close sign-up after creating yours: set `emailAndPassword: { enabled: true, disableSignUp: true }` in `src/lib/auth/config.ts`. Drafts, version history, the Page Tree endpoints, the job runner and draft preview are all admin-only. The access helpers live in `src/access/` and the integration tests in `tests/int/cms-access.int.spec.ts` pin this matrix.
 
 ## Development
 
@@ -141,6 +143,9 @@ pnpm check
 
 # Integration tests (needs POSTGRES_URL; CI runs them against a Postgres service)
 pnpm test:int
+
+# Browser tests (first run: pnpm exec playwright install chromium)
+pnpm test:e2e
 
 # Build for production
 pnpm build
@@ -169,6 +174,18 @@ The `ci` script runs migrations before building, which is required for productio
 | `/api/cron/xp-limits-cleanup` | daily | Deletes expired experiment rate-limit rows |
 
 On other hosts, call them from your own scheduler. The experiment rate limiter keys on Vercel's `x-vercel-forwarded-for` header; behind another proxy, update `addressBucket` in `src/experiments/rateLimit.ts` to read your trusted proxy's client-address header.
+
+## Deploying with Docker
+
+The build reads the database, so migrate it first, then pass your environment as a build secret:
+
+```bash
+pnpm payload migrate
+docker build --secret id=env,src=.env.local -t my-site .
+docker run --env-file .env.local -p 3000:3000 my-site
+```
+
+`POSTGRES_URL` must be reachable from inside Docker: use `host.docker.internal` instead of `localhost` for a database on your computer.
 
 ## Database Migrations
 

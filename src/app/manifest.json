@@ -1,7 +1,7 @@
 {
-  "name": "Delmare Digital",
-  "short_name": "Delmare",
-  "description": "Custom-built software solutions for small businesses",
+  "name": "DD Starter",
+  "short_name": "DD Starter",
+  "description": "A website built with Payload and Next.js",
   "start_url": "/",
   "icons": [
     {
