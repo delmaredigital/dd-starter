@@ -64,8 +64,14 @@ export default async function Page({ params: paramsPromise }: Args) {
 
 export async function generateMetadata({ params: paramsPromise }: Args): Promise<Metadata> {
   const { pageNumber } = await paramsPromise
+  const page = Number(pageNumber)
+
   return {
     title: `DD-Starter Posts Page ${pageNumber || ''}`,
+    // The first page is the same list as `/posts`
+    ...(Number.isInteger(page) && {
+      alternates: { canonical: page === 1 ? '/posts' : `/posts/page/${page}` },
+    }),
   }
 }
 

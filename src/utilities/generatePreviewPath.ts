@@ -1,29 +1,24 @@
-import { PayloadRequest, CollectionSlug } from 'payload'
+import { PayloadRequest } from 'payload'
 
-const collectionPrefixMap: Partial<Record<CollectionSlug, string>> = {
-  posts: '/posts',
-  pages: '',
-}
+import { getPath } from './getPath'
 
 type Props = {
-  collection: keyof typeof collectionPrefixMap
+  collection: 'pages' | 'posts'
   slug: string
+  isHomepage?: boolean | null
   req: PayloadRequest
 }
 
-export const generatePreviewPath = ({ collection, slug }: Props) => {
+export const generatePreviewPath = ({ collection, slug, isHomepage }: Props) => {
   // Allow empty strings, e.g. for the homepage
   if (slug === undefined || slug === null) {
     return null
   }
 
-  // Encode to support slugs with special characters
-  const encodedSlug = encodeURIComponent(slug)
-
   const encodedParams = new URLSearchParams({
-    slug: encodedSlug,
+    slug: encodeURIComponent(slug),
     collection,
-    path: `${collectionPrefixMap[collection]}/${encodedSlug}`,
+    path: getPath(collection, { slug, isHomepage }),
     previewSecret: process.env.PREVIEW_SECRET || '',
   })
 

@@ -2,6 +2,7 @@ import { getServerSideSitemap } from 'next-sitemap'
 import { getPayload } from 'payload'
 import config from '@payload-config'
 import { unstable_cache } from 'next/cache'
+import { getPath } from '@/utilities/getPath'
 import { getServerSideURL } from '@/utilities/getURL'
 
 const getPostsSitemap = unstable_cache(
@@ -33,7 +34,7 @@ const getPostsSitemap = unstable_cache(
       ? results.docs
           .filter((post) => Boolean(post?.slug))
           .map((post) => ({
-            loc: `${siteURL}/posts/${post?.slug}`,
+            loc: siteURL + getPath('posts', post),
             lastmod: post.updatedAt || dateFallback,
           }))
       : []

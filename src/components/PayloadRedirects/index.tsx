@@ -2,6 +2,7 @@ import type React from 'react'
 import type { Page, Post } from '@/payload-types'
 
 import { getCachedDocument } from '@/utilities/getDocument'
+import { getMovedPath } from '@/utilities/getMovedPath'
 import { getCachedRedirects } from '@/utilities/getRedirects'
 import { getServerSideURL } from '@/utilities/getURL'
 import { notFound, redirect } from 'next/navigation'
@@ -29,13 +30,12 @@ interface Props {
 export const PayloadRedirects: React.FC<Props> = async ({ disableNotFound, url }) => {
   const redirects = await getCachedRedirects()()
 
-  const redirectItem = redirects.find((redirect) => redirect.from === url)
+  const redirectItem = redirects.find(
+    ({ from, to }) => from === url && (!to?.url || isSafeRedirectUrl(to.url)),
+  )
 
   if (redirectItem) {
     if (redirectItem.to?.url) {
-      if (!isSafeRedirectUrl(redirectItem.to.url)) {
-        return null
-      }
       redirect(redirectItem.to.url)
     }
 
@@ -61,6 +61,10 @@ export const PayloadRedirects: React.FC<Props> = async ({ disableNotFound, url }
   }
 
   if (disableNotFound) return null
+
+  // Not a permanent redirect: browsers remember those, and would go in circles once a page moves back
+  const movedTo = await getMovedPath(url)
+  if (movedTo) redirect(movedTo)
 
   notFound()
 }

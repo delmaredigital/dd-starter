@@ -2,6 +2,7 @@ import { redirectsPlugin } from '@payloadcms/plugin-redirects'
 import { seoPlugin } from '@payloadcms/plugin-seo'
 import { searchPlugin } from '@payloadcms/plugin-search'
 import { Plugin } from 'payload'
+import { revalidateDeletedPage, revalidatePage } from '@/hooks/revalidatePage'
 import { revalidateRedirects } from '@/hooks/revalidateRedirects'
 import { GenerateTitle, GenerateURL } from '@payloadcms/plugin-seo/types'
 import { searchFields } from '@/search/fieldOverrides'
@@ -21,6 +22,7 @@ import { serverRuntime } from '@/experiments/serverRuntime'
 import { allowExperimentEvents } from '@/experiments/rateLimit'
 
 import { Page, Post } from '@/payload-types'
+import { getPath } from '@/utilities/getPath'
 import { getServerSideURL } from '@/utilities/getURL'
 import { admin, isAdmin } from '@/access/admin'
 import { adminOrPublished } from '@/access/adminOrPublished'
@@ -29,11 +31,9 @@ const generateTitle: GenerateTitle<Post | Page> = ({ doc }) => {
   return doc?.title ? `${doc.title} | DD Starter` : 'DD Starter'
 }
 
-const generateURL: GenerateURL<Post | Page> = ({ doc }) => {
-  const url = getServerSideURL()
-
-  return doc?.slug ? `${url}/${doc.slug}` : url
-}
+const generateURL: GenerateURL<Post | Page> = ({ collectionSlug, doc }) =>
+  getServerSideURL() +
+  (doc?.slug ? getPath(collectionSlug === 'posts' ? 'posts' : 'pages', doc) : '')
 
 export const plugins: Plugin[] = [
   // Better Auth - collections must come before createBetterAuthPlugin
@@ -91,6 +91,9 @@ export const plugins: Plugin[] = [
       update: admin,
       delete: admin,
       readVersions: admin,
+    },
+    collectionOverrides: {
+      hooks: { afterChange: [revalidatePage], afterDelete: [revalidateDeletedPage] },
     },
     layouts: puckLayoutOptions,
     // Built by 'build:puck-css' (Tailwind CLI) into public/ — same URL in dev
@@ -151,6 +154,7 @@ export const plugins: Plugin[] = [
       },
       hooks: {
         afterChange: [revalidateRedirects],
+        afterDelete: [revalidateRedirects],
       },
     },
   }),

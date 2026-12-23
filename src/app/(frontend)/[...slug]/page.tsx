@@ -8,45 +8,24 @@ import { getContentReadOptions } from '@/utilities/getContentReadOptions'
 import React, { cache } from 'react'
 
 import { generateMeta } from '@/utilities/generateMeta'
+import { decodeSlug, getPath } from '@/utilities/getPath'
 import PageClient from './page.client'
 import { LivePreviewListener } from '@/components/LivePreviewListener'
 import { PuckPage } from '@/components/PuckPage'
 
-export async function generateStaticParams() {
-  const payload = await getPayload({ config: configPromise })
-  const pages = await payload.find({
-    collection: 'pages',
-    draft: false,
-    limit: 1000,
-    overrideAccess: false,
-    pagination: false,
-    select: {
-      slug: true,
-    },
-  })
-
-  const params = pages.docs
-    ?.filter((doc) => {
-      return doc.slug !== 'home'
-    })
-    .map(({ slug }) => {
-      return { slug }
-    })
-
-  return params
-}
+// Rendered for each visit: A/B tests depend on the visitor, and a change in the editor shows at once
+export const dynamic = 'force-dynamic'
 
 type Args = {
   params: Promise<{
-    slug?: string
+    slug: string[]
   }>
 }
 
 export default async function Page({ params: paramsPromise }: Args) {
   const { isEnabled: draft } = await draftMode()
-  const { slug = 'home' } = await paramsPromise
-  // Decode to support slugs with special characters
-  const decodedSlug = decodeURIComponent(slug)
+  // A page in a folder has one segment per folder
+  const decodedSlug = decodeSlug((await paramsPromise).slug)
   const url = '/' + decodedSlug
   const page = await queryPageBySlug({
     slug: decodedSlug,
@@ -70,14 +49,13 @@ export default async function Page({ params: paramsPromise }: Args) {
 }
 
 export async function generateMetadata({ params: paramsPromise }: Args): Promise<Metadata> {
-  const { slug = 'home' } = await paramsPromise
-  // Decode to support slugs with special characters
-  const decodedSlug = decodeURIComponent(slug)
+  // A page in a folder has one segment per folder
+  const decodedSlug = decodeSlug((await paramsPromise).slug)
   const page = await queryPageBySlug({
     slug: decodedSlug,
   })
 
-  return generateMeta({ doc: page })
+  return generateMeta({ doc: page, path: page ? getPath('pages', page) : undefined })
 }
 
 const queryPageBySlug = cache(async ({ slug }: { slug: string }) => {

@@ -13,6 +13,7 @@ import type { Post } from '@/payload-types'
 
 import { PostHero } from '@/heros/PostHero'
 import { generateMeta } from '@/utilities/generateMeta'
+import { decodeSlug, getPath } from '@/utilities/getPath'
 import PageClient from './page.client'
 import { LivePreviewListener } from '@/components/LivePreviewListener'
 
@@ -30,7 +31,7 @@ export async function generateStaticParams() {
   })
 
   const params = posts.docs.map(({ slug }) => {
-    return { slug }
+    return { slug: slug.split('/') }
   })
 
   return params
@@ -38,15 +39,14 @@ export async function generateStaticParams() {
 
 type Args = {
   params: Promise<{
-    slug?: string
+    slug: string[]
   }>
 }
 
 export default async function Post({ params: paramsPromise }: Args) {
   const { isEnabled: draft } = await draftMode()
-  const { slug = '' } = await paramsPromise
-  // Decode to support slugs with special characters
-  const decodedSlug = decodeURIComponent(slug)
+  // A post in a folder has one segment per folder
+  const decodedSlug = decodeSlug((await paramsPromise).slug)
   const url = '/posts/' + decodedSlug
   const post = await queryPostBySlug({ slug: decodedSlug })
 
@@ -79,12 +79,11 @@ export default async function Post({ params: paramsPromise }: Args) {
 }
 
 export async function generateMetadata({ params: paramsPromise }: Args): Promise<Metadata> {
-  const { slug = '' } = await paramsPromise
-  // Decode to support slugs with special characters
-  const decodedSlug = decodeURIComponent(slug)
+  // A post in a folder has one segment per folder
+  const decodedSlug = decodeSlug((await paramsPromise).slug)
   const post = await queryPostBySlug({ slug: decodedSlug })
 
-  return generateMeta({ doc: post })
+  return generateMeta({ doc: post, path: post ? getPath('posts', post) : undefined })
 }
 
 const queryPostBySlug = cache(async ({ slug }: { slug: string }) => {

@@ -9,9 +9,12 @@ import React, { cache } from 'react'
 import Link from 'next/link'
 
 import { generateMeta } from '@/utilities/generateMeta'
-import PageClient from './[slug]/page.client'
+import PageClient from './[...slug]/page.client'
 import { LivePreviewListener } from '@/components/LivePreviewListener'
 import { PuckPage } from '@/components/PuckPage'
+
+// Rendered for each visit: A/B tests depend on the visitor, and a change in the editor shows at once
+export const dynamic = 'force-dynamic'
 
 export default async function HomePage() {
   const { isEnabled: draft } = await draftMode()
@@ -72,7 +75,7 @@ export async function generateMetadata(): Promise<Metadata> {
     }
   }
 
-  return generateMeta({ doc: page })
+  return generateMeta({ doc: page, path: '/' })
 }
 
 const queryHomepage = cache(async () => {

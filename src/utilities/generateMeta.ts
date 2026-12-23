@@ -21,8 +21,10 @@ const getImageURL = (image?: Media | Config['db']['defaultIDType'] | null) => {
 
 export const generateMeta = async (args: {
   doc: Partial<Page> | Partial<Post> | null
+  /** The address of the page, such as `/about`. Leave it out for a page that doesn't exist. */
+  path?: string
 }): Promise<Metadata> => {
-  const { doc } = args
+  const { doc, path } = args
 
   const ogImage = getImageURL(doc?.meta?.image)
 
@@ -31,6 +33,7 @@ export const generateMeta = async (args: {
     : 'DD-Starter Template'
 
   return {
+    ...(path && { alternates: { canonical: path } }),
     description: doc?.meta?.description,
     openGraph: mergeOpenGraph({
       description: doc?.meta?.description || '',
@@ -42,7 +45,7 @@ export const generateMeta = async (args: {
           ]
         : undefined,
       title,
-      url: Array.isArray(doc?.slug) ? doc?.slug.join('/') : '/',
+      ...(path && { url: path }),
     }),
     title,
   }
