@@ -27,9 +27,12 @@ COPY . .
 # Uncomment the following line in case you want to disable telemetry during the build.
 # ENV NEXT_TELEMETRY_DISABLED=1
 
-# The build reads the database, so it needs your environment. A secret does not stay in the image.
+# The build reads the database, so it needs your environment. Keep this file name: Next.js copies
+# `.env` and `.env.production` into the image, but not this one. The last line makes sure of it.
 ENV NEXT_OUTPUT=standalone
-RUN --mount=type=secret,id=env,target=/app/.env pnpm run build
+RUN --mount=type=secret,id=env,target=/app/.env.production.local \
+  pnpm run build && \
+  test -z "$(find .next/standalone -name '.env*' -not -path '*/node_modules/*')"
 
 # Production image, copy all the files and run next
 FROM base AS runner

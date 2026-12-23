@@ -177,7 +177,7 @@ On other hosts, call them from your own scheduler. The experiment rate limiter k
 
 ## Deploying with Docker
 
-The build reads the database, so migrate it first, then pass your environment as a build secret:
+The build reads the database, so migrate it first. Then pass your settings twice: as a secret for the build, and again when the image runs.
 
 ```bash
 pnpm payload migrate
@@ -185,7 +185,12 @@ docker build --secret id=env,src=.env.local -t my-site .
 docker run --env-file .env.local -p 3000:3000 my-site
 ```
 
-`POSTGRES_URL` must be reachable from inside Docker: use `host.docker.internal` instead of `localhost` for a database on your computer.
+- The image holds no secrets, so it does not start without settings. Give a hosting service the same variables in its own settings.
+- `NEXT_PUBLIC_*` values are public and fixed when you build. Build again to change them.
+- Write values without quotes: `docker run` would keep the quotes as part of the value.
+- `POSTGRES_URL` must be reachable from inside Docker: use `host.docker.internal` instead of `localhost` for a database on your computer.
+
+> **Did you build an image from this template before December 23, 2026?** If your project folder had a `.env` or `.env.production` file and you had set `output: 'standalone'`, as the Dockerfile asked, that file is inside the image, secrets included. If you pushed the image to a registry or gave it to anyone, change every secret in the file, the database password too. Then take over the new `Dockerfile` and `.dockerignore`, and delete the old images. A `.env.local` file was not copied into the final image, but it is in the build stage, so do the same if you pushed that stage or its build cache.
 
 ## Database Migrations
 
