@@ -7,7 +7,7 @@ import type { Post } from '../../../payload-types'
 /** Next.js keeps track of decoded addresses, but leaves these two encoded. */
 const toPath = (slug: string) => `/posts/${slug.replace(/[#?]/g, encodeURIComponent)}`
 
-/** Refreshes the address of the post, and its old ones: those redirect to it. */
+/** Refreshes the address of the post, its old ones, which redirect to it, and the lists of posts. */
 const revalidate = (payload: Payload, ...posts: (Post | undefined)[]) => {
   const slugs = posts.flatMap((post) => [
     post?.slug,
@@ -19,6 +19,8 @@ const revalidate = (payload: Payload, ...posts: (Post | undefined)[]) => {
     payload.logger.info(`Revalidating post at path: ${toPath(slug)}`)
     revalidatePath(toPath(slug))
   }
+  revalidatePath('/posts')
+  revalidatePath('/posts/page/[pageNumber]', 'page')
   revalidateTag('posts-sitemap', { expire: 0 })
   revalidateTag('moved_posts', { expire: 0 })
 }

@@ -47,6 +47,11 @@ describe('addresses', () => {
       previousDoc: { _status: 'published', slug: 'first' },
       req,
     } as unknown as Parameters<typeof revalidatePost>[0])
-    expect(revalidatePath.mock.calls.flat().sort()).toEqual(['/posts/first', '/posts/news/first'])
+    expect(revalidatePath.mock.calls.map(([path]) => path).sort()).toEqual([
+      '/posts',
+      '/posts/first',
+      '/posts/news/first',
+      '/posts/page/[pageNumber]',
+    ])
   })
 })
