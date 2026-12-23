@@ -19,7 +19,7 @@ const revalidate = (payload: Payload, ...posts: (Post | undefined)[]) => {
     payload.logger.info(`Revalidating post at path: ${toPath(slug)}`)
     revalidatePath(toPath(slug))
   }
-  revalidateTag('posts-sitemap', 'max')
+  revalidateTag('posts-sitemap', { expire: 0 })
   revalidateTag('moved_posts', { expire: 0 })
 }
 

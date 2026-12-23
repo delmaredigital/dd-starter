@@ -7,7 +7,7 @@ import { revalidateTag } from 'next/cache'
  * Only the sitemap and the list of old addresses are cached.
  */
 const revalidate = () => {
-  revalidateTag('pages-sitemap', 'max')
+  revalidateTag('pages-sitemap', { expire: 0 })
   revalidateTag('moved_pages', { expire: 0 })
 }
 

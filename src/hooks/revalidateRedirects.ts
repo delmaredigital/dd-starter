@@ -11,7 +11,7 @@ export const revalidateRedirects: CollectionAfterChangeHook & CollectionAfterDel
 }) => {
   payload.logger.info(`Revalidating redirects`)
 
-  revalidateTag('redirects', 'max')
+  revalidateTag('redirects', { expire: 0 })
 
   return doc
 }
