@@ -2,7 +2,7 @@
 @import 'tw-animate-css';
 
 /* Puck component styles */
-@source "@delmaredigital/payload-puck";
+@source "../../../node_modules/@delmaredigital/payload-puck/dist";
 
 /* Custom container with centered content and responsive padding */
 @utility container {
