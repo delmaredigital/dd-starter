@@ -615,17 +615,8 @@ export interface Page {
    * Auto-generated from folder path + page segment
    */
   slug: string;
-  /**
-   * Overall page structure and layout style
-   */
   pageLayout: 'default' | 'full-width' | 'landing';
-  /**
-   * Which editor was used to create this page
-   */
   editorVersion?: ('legacy' | 'puck') | null;
-  /**
-   * Mark this page as the homepage
-   */
   isHomepage?: boolean | null;
   /**
    * Puck editor data - managed via visual editor
@@ -652,17 +643,8 @@ export interface Page {
      * Image shown when sharing on social media
      */
     image?: (number | null) | Media;
-    /**
-     * Prevent search engines from indexing this page
-     */
     noindex?: boolean | null;
-    /**
-     * Prevent search engines from following links on this page
-     */
     nofollow?: boolean | null;
-    /**
-     * Exclude this page from the XML sitemap
-     */
     excludeFromSitemap?: boolean | null;
   };
   /**
@@ -714,9 +696,6 @@ export interface User {
   name?: string | null;
   image?: string | null;
   role?: ('user' | 'admin') | null;
-  /**
-   * Auto-added by Better Auth (twoFactorEnabled)
-   */
   twoFactorEnabled?: boolean | null;
   updatedAt: string;
   createdAt: string;
@@ -762,7 +741,7 @@ export interface PuckTemplate {
   createdAt: string;
 }
 /**
- * Auto-generated from Better Auth schema (session)
+ * Where people are signed in. Deleting one signs that device out.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "sessions".
@@ -778,7 +757,7 @@ export interface Session {
   createdAt: string;
 }
 /**
- * Auto-generated from Better Auth schema (account)
+ * The ways each person can sign in.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "accounts".
@@ -799,7 +778,7 @@ export interface Account {
   createdAt: string;
 }
 /**
- * Auto-generated from Better Auth schema (verification)
+ * Links and codes sent to people that they have not used yet.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "verifications".
@@ -813,7 +792,7 @@ export interface Verification {
   createdAt: string;
 }
 /**
- * Auto-generated from Better Auth schema (twoFactor)
+ * People who have set up two-factor authentication.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "twoFactors".
@@ -830,8 +809,6 @@ export interface TwoFactor {
   createdAt: string;
 }
 /**
- * Auto-generated from Better Auth schema (apikey)
- *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "apikeys".
  */
@@ -860,8 +837,6 @@ export interface Apikey {
   createdAt: string;
 }
 /**
- * Auto-generated from Better Auth schema (passkey)
- *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "passkeys".
  */
