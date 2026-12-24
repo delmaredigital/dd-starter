@@ -9,6 +9,10 @@ import {
   resolveExperimentData,
   toClientAssignments,
 } from '@delmaredigital/payload-experiments/rsc'
+import { getPayload } from 'payload'
+import config from '@payload-config'
+import { getFormsInPage } from '@delmaredigital/payload-forms'
+import { FormsProvider } from '@delmaredigital/payload-forms/react'
 import { serverRuntime } from '@/experiments/serverRuntime'
 import { puckServerConfig } from '@/puck/config.server'
 import { puckRenderLayouts } from '@/lib/puck/render-layouts'
@@ -21,18 +25,23 @@ type Props = {
   draft: boolean
 }
 
-function Renderer({ page }: { page: HybridPageData }) {
+async function Renderer({ page }: { page: HybridPageData }) {
+  // Sends the page's forms along with it, so visitors don't wait for them.
+  const forms = await getFormsInPage(await getPayload({ config }), page.puckData)
+
   return (
-    <HybridPageRenderer
-      page={page}
-      config={puckServerConfig}
-      layouts={puckRenderLayouts}
-      legacyRenderer={() => (
-        <div className="container py-16">
-          <p>This page uses a legacy format. Please edit it in the Puck editor to update.</p>
-        </div>
-      )}
-    />
+    <FormsProvider forms={forms}>
+      <HybridPageRenderer
+        page={page}
+        config={puckServerConfig}
+        layouts={puckRenderLayouts}
+        legacyRenderer={() => (
+          <div className="container py-16">
+            <p>This page uses a legacy format. Please edit it in the Puck editor to update.</p>
+          </div>
+        )}
+      />
+    </FormsProvider>
   )
 }
 

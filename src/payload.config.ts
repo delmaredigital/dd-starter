@@ -70,6 +70,9 @@ export default buildConfig({
         media: true,
       },
       token: process.env.BLOB_READ_WRITE_TOKEN || '',
+      // Without a token, such as on your own computer, the columns stay the same.
+      // Otherwise a migration made there would delete them from the live database.
+      alwaysInsertFields: true,
     }),
   ],
   globals: [Header, Footer],

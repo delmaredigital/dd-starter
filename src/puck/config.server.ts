@@ -7,6 +7,7 @@
 
 import { baseConfig, extendConfig } from '@delmaredigital/payload-puck/config'
 import { experimentsPuck } from '@delmaredigital/payload-experiments/puck'
+import { formBlock } from './form.server'
 
 /**
  * Server-safe base configuration
@@ -30,6 +31,7 @@ import { experimentsPuck } from '@delmaredigital/payload-experiments/puck'
  */
 export const puckServerConfig = extendConfig({
   base: baseConfig,
+  components: { Form: formBlock },
   // payload-experiments: renders the Test block (A/B tests category).
   integrations: [experimentsPuck()],
 })

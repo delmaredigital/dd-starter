@@ -15,6 +15,11 @@
       "schedule": "30 3 * * *",
       "path": "/api/cron/xp-limits-cleanup",
       "requestMethod": "GET"
+    },
+    "form-tasks": {
+      "schedule": "*/15 * * * *",
+      "path": "/api/cron/form-tasks",
+      "requestMethod": "GET"
     }
   }
 }

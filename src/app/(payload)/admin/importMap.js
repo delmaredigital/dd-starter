@@ -29,6 +29,11 @@ import { PasskeysField as PasskeysField_b43647e48ab3e028b782c335a88830d2 } from 
 import { EditWithPuckButton as EditWithPuckButton_d72027e0f0541e23dd1e340e47e71267 } from '@delmaredigital/payload-puck/admin/client'
 import { EditWithPuckCell as EditWithPuckCell_d72027e0f0541e23dd1e340e47e71267 } from '@delmaredigital/payload-puck/admin/client'
 import { LayerUsage as LayerUsage_225f5335eecf54cc4be451723630bab3 } from '@delmaredigital/payload-experiments/admin/client'
+import { FormBuilder as FormBuilder_ef12de6071539a8bd68965369a53c98b } from '@delmaredigital/payload-forms/admin'
+import { FormResponses as FormResponses_ef12de6071539a8bd68965369a53c98b } from '@delmaredigital/payload-forms/admin'
+import { FormInsights as FormInsights_ef12de6071539a8bd68965369a53c98b } from '@delmaredigital/payload-forms/admin'
+import { FormDetails as FormDetails_ef12de6071539a8bd68965369a53c98b } from '@delmaredigital/payload-forms/admin'
+import { AnswersField as AnswersField_ef12de6071539a8bd68965369a53c98b } from '@delmaredigital/payload-forms/admin'
 import { LinkToDoc as LinkToDoc_aead06e4cbf6b2620c5c51c9ab283634 } from '@payloadcms/plugin-search/client'
 import { ReindexButton as ReindexButton_aead06e4cbf6b2620c5c51c9ab283634 } from '@payloadcms/plugin-search/client'
 import { FolderTypeField as FolderTypeField_2b8867833a34864a02ddf429b0728a40 } from '@payloadcms/next/client'
@@ -80,6 +85,11 @@ export const importMap = {
   "@delmaredigital/payload-puck/admin/client#EditWithPuckButton": EditWithPuckButton_d72027e0f0541e23dd1e340e47e71267,
   "@delmaredigital/payload-puck/admin/client#EditWithPuckCell": EditWithPuckCell_d72027e0f0541e23dd1e340e47e71267,
   "@delmaredigital/payload-experiments/admin/client#LayerUsage": LayerUsage_225f5335eecf54cc4be451723630bab3,
+  "@delmaredigital/payload-forms/admin#FormBuilder": FormBuilder_ef12de6071539a8bd68965369a53c98b,
+  "@delmaredigital/payload-forms/admin#FormResponses": FormResponses_ef12de6071539a8bd68965369a53c98b,
+  "@delmaredigital/payload-forms/admin#FormInsights": FormInsights_ef12de6071539a8bd68965369a53c98b,
+  "@delmaredigital/payload-forms/admin#FormDetails": FormDetails_ef12de6071539a8bd68965369a53c98b,
+  "@delmaredigital/payload-forms/admin#AnswersField": AnswersField_ef12de6071539a8bd68965369a53c98b,
   "@payloadcms/plugin-search/client#LinkToDoc": LinkToDoc_aead06e4cbf6b2620c5c51c9ab283634,
   "@payloadcms/plugin-search/client#ReindexButton": ReindexButton_aead06e4cbf6b2620c5c51c9ab283634,
   "@payloadcms/next/client#FolderTypeField": FolderTypeField_2b8867833a34864a02ddf429b0728a40,

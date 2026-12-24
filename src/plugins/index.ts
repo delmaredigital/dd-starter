@@ -2,6 +2,7 @@ import { redirectsPlugin } from '@payloadcms/plugin-redirects'
 import { seoPlugin } from '@payloadcms/plugin-seo'
 import { searchPlugin } from '@payloadcms/plugin-search'
 import { Plugin } from 'payload'
+import { after } from 'next/server'
 import { revalidateDeletedPage, revalidatePage } from '@/hooks/revalidatePage'
 import { revalidateRedirects } from '@/hooks/revalidateRedirects'
 import { GenerateTitle, GenerateURL } from '@payloadcms/plugin-seo/types'
@@ -20,6 +21,7 @@ import { betterAuth } from 'better-auth'
 import { createExperimentsPlugin } from '@delmaredigital/payload-experiments'
 import { serverRuntime } from '@/experiments/serverRuntime'
 import { allowExperimentEvents } from '@/experiments/rateLimit'
+import { formsPlugin } from '@delmaredigital/payload-forms'
 
 import { Page, Post } from '@/payload-types'
 import { getPath } from '@/utilities/getPath'
@@ -132,6 +134,14 @@ export const plugins: Plugin[] = [
         delete: admin,
       },
     }),
+  }),
+  // Forms - built under Forms in the admin, shown in Puck pages or at /forms/<id>
+  formsPlugin({
+    formURL: '/forms/:id',
+    // Responses hold personal details: only admins build forms and read answers.
+    access: { manage: admin },
+    // Visitors get their reply at once; emails and webhooks go out after it.
+    followUps: { background: (work) => after(work) },
   }),
   // Redirects
   redirectsPlugin({

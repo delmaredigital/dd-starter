@@ -43,6 +43,14 @@ No-code A/B testing with statistics inside the admin.
 - Exposure logging, sequential-safe statistics and plain-English verdicts under **Tests** in the admin
 - Admins are treated as staff, so their visits never count toward results
 
+### [@delmaredigital/payload-forms](https://plugins.delmaredigital.com/docs/forms)
+A form builder in the admin panel, for contact forms, registrations and surveys.
+
+- Build forms under **Forms**, with templates, themes, rules and a test mode
+- **Form block** in the Puck editor, which follows the site's colors, also in dark mode
+- A page of its own for every published form, at `/forms/<id>`, in the design chosen in the builder
+- Responses with an inbox, export and insights
+
 ## Tech Stack
 
 - **Framework**: [Next.js 16](https://nextjs.org) (App Router)
@@ -97,6 +105,7 @@ Optional:
 ```
 src/
 ├── app/(frontend)/     # Next.js frontend routes
+├── app/(forms)/        # Pages that are only a form
 ├── app/(payload)/      # Payload admin routes
 ├── collections/        # Payload collections (Posts, Media, Users)
 ├── components/         # React components
@@ -120,17 +129,25 @@ src/
 
 The Page Tree view (`/admin/page-tree`) provides a visual interface for organizing your content. Drag pages to reorder or nest them within folders.
 
+### Forms
+
+1. Go to **Forms** in the admin panel, create a form and publish it
+2. Drop the **Form** block on a page and choose it, or share its own address, `/forms/<id>`
+3. Read the answers under **Responses** in the form
+
+Forms can send emails after someone fills them in. For that, add an [email adapter](https://payloadcms.com/docs/email/overview) to `src/payload.config.ts`; until then, emails are only written to the server log. Asking visitors for files is off. Before you turn on [`uploads`](https://plugins.delmaredigital.com/docs/forms/questions#files), decide where the files go: everyone who has the address of a file in a public Blob store can open it.
+
 ### Authentication and roles
 
 Better Auth handles sign-in; Payload's admin panel manages users. Public sign-up is enabled, so the role model is deliberately strict:
 
-| Role | Admin panel | Author content (pages, posts, media, globals, redirects, templates, folders) | Read published content |
-|------|-------------|-----------------------------------------------------------------------------|------------------------|
-| `admin` | yes | yes | yes |
-| `user` | no | no | yes |
-| anonymous | no | no | yes |
+| Role | Admin panel | Author content (pages, posts, media, forms, globals, redirects, templates, folders) | Read form responses | Read published content, fill in forms |
+|------|-------------|------------------------------------------------------------------------------------|---------------------|---------------------------------------|
+| `admin` | yes | yes | yes | yes |
+| `user` | no | no | no | yes |
+| anonymous | no | no | no | yes |
 
-The first account created becomes `admin`; every later sign-up is a `user` and cannot set its own role. Users may change their own name and image; everything else on a user, email included, is for admins. If your site needs no accounts, close sign-up after creating yours: set `emailAndPassword: { enabled: true, disableSignUp: true }` in `src/lib/auth/config.ts`. Drafts, version history, the Page Tree endpoints, the job runner and draft preview are all admin-only. The access helpers live in `src/access/` and the integration tests in `tests/int/cms-access.int.spec.ts` pin this matrix.
+The first account created becomes `admin`; every later sign-up is a `user` and cannot set its own role. Users may change their own name and image; everything else on a user, email included, is for admins. If your site needs no accounts, close sign-up after creating yours: set `emailAndPassword: { enabled: true, disableSignUp: true }` in `src/lib/auth/config.ts`. Drafts, version history, the Page Tree endpoints, the job runner and draft preview are all admin-only. An API key, also an admin's, doesn't count as the person it belongs to: to let keys in, give a collection a rule with `requirePermission` from payload-better-auth. The access helpers live in `src/access/` and the integration tests in `tests/int/cms-access.int.spec.ts` pin this matrix.
 
 ## Development
 
@@ -165,13 +182,14 @@ This template is ready to deploy to Vercel:
 
 The `ci` script runs migrations before building, which is required for production deployments.
 
-`vercel.json` schedules three routes ([Vercel Schedules](https://vercel.com/docs/schedules)), all of which require `Authorization: Bearer $CRON_SECRET`:
+`vercel.json` schedules four routes ([Vercel Schedules](https://vercel.com/docs/schedules)), all of which require `Authorization: Bearer $CRON_SECRET`:
 
 | Route | Schedule | Purpose |
 |-------|----------|---------|
 | `/api/payload-jobs/run` | daily | Payload jobs queue (scheduled publishing) |
 | `/api/cron/xp-results` | hourly | Computes A/B test results |
 | `/api/cron/xp-limits-cleanup` | daily | Deletes expired experiment rate-limit rows |
+| `/api/cron/form-tasks` | every 15 minutes | Tries failed form follow-ups again, deletes responses that are due |
 
 On other hosts, call them from your own scheduler. The experiment rate limiter keys on Vercel's `x-vercel-forwarded-for` header; behind another proxy, update `addressBucket` in `src/experiments/rateLimit.ts` to read your trusted proxy's client-address header.
 

@@ -87,6 +87,13 @@ export interface Config {
     'xp-results-snapshots': XpResultsSnapshot;
     'xp-cohort-members': XpCohortMember;
     'xp-cohorts': XpCohort;
+    forms: Form;
+    'form-versions': FormVersion;
+    'form-responses': FormResponse;
+    'form-deliveries': FormDelivery;
+    'form-locks': FormLock;
+    'form-places': FormPlace;
+    'form-counts': FormCount;
     redirects: Redirect;
     search: Search;
     'payload-kv': PayloadKv;
@@ -122,6 +129,13 @@ export interface Config {
     'xp-results-snapshots': XpResultsSnapshotsSelect<false> | XpResultsSnapshotsSelect<true>;
     'xp-cohort-members': XpCohortMembersSelect<false> | XpCohortMembersSelect<true>;
     'xp-cohorts': XpCohortsSelect<false> | XpCohortsSelect<true>;
+    forms: FormsSelect<false> | FormsSelect<true>;
+    'form-versions': FormVersionsSelect<false> | FormVersionsSelect<true>;
+    'form-responses': FormResponsesSelect<false> | FormResponsesSelect<true>;
+    'form-deliveries': FormDeliveriesSelect<false> | FormDeliveriesSelect<true>;
+    'form-locks': FormLocksSelect<false> | FormLocksSelect<true>;
+    'form-places': FormPlacesSelect<false> | FormPlacesSelect<true>;
+    'form-counts': FormCountsSelect<false> | FormCountsSelect<true>;
     redirects: RedirectsSelect<false> | RedirectsSelect<true>;
     search: SearchSelect<false> | SearchSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
@@ -478,6 +492,7 @@ export interface Media {
     };
     [k: string]: unknown;
   } | null;
+  prefix?: string | null;
   _objectKey?: string | null;
   folder?: (number | null) | FolderInterface;
   updatedAt: string;
@@ -1098,6 +1113,274 @@ export interface XpCohort {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "forms".
+ */
+export interface Form {
+  id: number;
+  /**
+   * For your team. Visitors don’t see it.
+   */
+  title: string;
+  definition:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  /**
+   * Publish the form for a change here to take effect.
+   */
+  acceptingResponses?: boolean | null;
+  closesAt?: string | null;
+  /**
+   * Offer this form as a starting point for new ones.
+   */
+  template?: boolean | null;
+  followUps?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  extensions?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  stages?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  /**
+   * Delete responses after this many days. Leave empty to keep them.
+   */
+  keepDays?: number | null;
+  autosaved?: boolean | null;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "form-versions".
+ */
+export interface FormVersion {
+  id: number;
+  form?: (number | null) | Form;
+  number: number;
+  definition:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  followUps?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  extensions?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  automatic?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  keepDays?: number | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "form-responses".
+ */
+export interface FormResponse {
+  id: string;
+  form: number | Form;
+  version: number | FormVersion;
+  answers:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  restricted?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  withheld?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  status: 'new' | 'open' | 'done';
+  stage?: string | null;
+  assignee?: (number | null) | User;
+  /**
+   * For your team. The visitor never sees it.
+   */
+  note?: string | null;
+  locale?: string | null;
+  summary?: string | null;
+  search?: string | null;
+  key: string;
+  digest?: string | null;
+  state?: string | null;
+  todo?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  turn?: string | null;
+  booking?: ('confirmed' | 'waiting' | 'canceled') | null;
+  later?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "form-deliveries".
+ */
+export interface FormDelivery {
+  id: string;
+  form?: (number | null) | Form;
+  response?: (string | null) | FormResponse;
+  followUp:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  settings?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  status: 'waiting' | 'sending' | 'sent' | 'failed';
+  attempts: number;
+  tries: number;
+  nextAttemptAt?: string | null;
+  finishedAt?: string | null;
+  error?: string | null;
+  record?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "form-locks".
+ */
+export interface FormLock {
+  id: number;
+  key: string;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "form-places".
+ */
+export interface FormPlace {
+  id: string;
+  revision: number;
+  ledger:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "form-counts".
+ */
+export interface FormCount {
+  id: string;
+  form: string;
+  version: number;
+  day: string;
+  what: string;
+  total: number;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "redirects".
  */
 export interface Redirect {
@@ -1342,6 +1625,22 @@ export interface PayloadLockedDocument {
         value: number | XpCohort;
       } | null)
     | ({
+        relationTo: 'forms';
+        value: number | Form;
+      } | null)
+    | ({
+        relationTo: 'form-versions';
+        value: number | FormVersion;
+      } | null)
+    | ({
+        relationTo: 'form-responses';
+        value: string | FormResponse;
+      } | null)
+    | ({
+        relationTo: 'form-deliveries';
+        value: string | FormDelivery;
+      } | null)
+    | ({
         relationTo: 'redirects';
         value: number | Redirect;
       } | null)
@@ -1569,6 +1868,7 @@ export interface PostsSelect<T extends boolean = true> {
 export interface MediaSelect<T extends boolean = true> {
   alt?: T;
   caption?: T;
+  prefix?: T;
   _objectKey?: T;
   folder?: T;
   updatedAt?: T;
@@ -1936,6 +2236,120 @@ export interface XpCohortsSelect<T extends boolean = true> {
   builtAt?: T;
   updatedAt?: T;
   createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "forms_select".
+ */
+export interface FormsSelect<T extends boolean = true> {
+  title?: T;
+  definition?: T;
+  acceptingResponses?: T;
+  closesAt?: T;
+  template?: T;
+  followUps?: T;
+  extensions?: T;
+  stages?: T;
+  keepDays?: T;
+  autosaved?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "form-versions_select".
+ */
+export interface FormVersionsSelect<T extends boolean = true> {
+  form?: T;
+  number?: T;
+  definition?: T;
+  followUps?: T;
+  extensions?: T;
+  automatic?: T;
+  keepDays?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "form-responses_select".
+ */
+export interface FormResponsesSelect<T extends boolean = true> {
+  id?: T;
+  form?: T;
+  version?: T;
+  answers?: T;
+  restricted?: T;
+  withheld?: T;
+  status?: T;
+  stage?: T;
+  assignee?: T;
+  note?: T;
+  locale?: T;
+  summary?: T;
+  search?: T;
+  key?: T;
+  digest?: T;
+  state?: T;
+  todo?: T;
+  turn?: T;
+  booking?: T;
+  later?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "form-deliveries_select".
+ */
+export interface FormDeliveriesSelect<T extends boolean = true> {
+  id?: T;
+  form?: T;
+  response?: T;
+  followUp?: T;
+  settings?: T;
+  status?: T;
+  attempts?: T;
+  tries?: T;
+  nextAttemptAt?: T;
+  finishedAt?: T;
+  error?: T;
+  record?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "form-locks_select".
+ */
+export interface FormLocksSelect<T extends boolean = true> {
+  key?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "form-places_select".
+ */
+export interface FormPlacesSelect<T extends boolean = true> {
+  id?: T;
+  revision?: T;
+  ledger?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "form-counts_select".
+ */
+export interface FormCountsSelect<T extends boolean = true> {
+  id?: T;
+  form?: T;
+  version?: T;
+  day?: T;
+  what?: T;
+  total?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

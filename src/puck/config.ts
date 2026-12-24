@@ -1,6 +1,8 @@
 'use client'
 
-import { fullConfig } from '@delmaredigital/payload-puck/config/editor'
+import { extendConfig, fullConfig } from '@delmaredigital/payload-puck/config/editor'
+import { createFormBlock } from '@delmaredigital/payload-forms/puck'
+import { siteFormStyle } from '@/components/SiteForm'
 
 /**
  * Puck Editor Configuration
@@ -11,9 +13,9 @@ import { fullConfig } from '@delmaredigital/payload-puck/config/editor'
  * - Button, Image, Video
  * - Spacer, Divider
  *
- * Extend this with custom components as needed:
+ * and a Form block, which shows a form built under Forms in the admin.
  *
- * import { extendConfig } from '@delmaredigital/payload-puck/config/editor'
+ * Extend this with custom components as needed:
  *
  * export const customConfig = extendConfig({
  *   base: fullConfig,
@@ -28,4 +30,8 @@ import { fullConfig } from '@delmaredigital/payload-puck/config/editor'
  *   },
  * })
  */
-export const puckConfig = fullConfig
+export const puckConfig = extendConfig({
+  base: fullConfig,
+  components: { Form: createFormBlock({ style: siteFormStyle }) },
+  categories: { forms: { title: 'Forms', components: ['Form'] } },
+})

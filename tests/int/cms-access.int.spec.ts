@@ -294,6 +294,22 @@ describe.each(identities)('as %s', (identity) => {
     })
   })
 
+  // payload-forms: only admins build forms and read what people sent (access.manage = admin).
+  describe.each(['forms', 'form-versions', 'form-responses', 'form-deliveries'] as const)('%s collection', (slug) => {
+    it(`${isAdmin ? 'can' : 'cannot'} read`, async () => {
+      await expectAllowed(payload.find({ collection: slug, limit: 1, user: user(), overrideAccess: false }), isAdmin)
+    })
+    if (!isAdmin) {
+      it('cannot write', async () => {
+        const req = await localReq(identity)
+        const access = payload.collections[slug].config.access
+        for (const operation of ['create', 'update', 'delete'] as const) {
+          expect(Boolean(await access[operation]({ req })), `${slug}.${operation}`).toBe(false)
+        }
+      })
+    }
+  })
+
   describe('xp-state global', () => {
     it(`${isAdmin ? 'grants' : 'denies'} read`, async () => {
       const req = await localReq(identity)
@@ -301,6 +317,19 @@ describe.each(identities)('as %s', (identity) => {
       expect(Boolean(await access.read!({ req }))).toBe(isAdmin)
       if (!isAdmin) expect(Boolean(await access.update!({ req }))).toBe(false)
     })
+  })
+})
+
+describe("an admin's API key", () => {
+  it('does not count as the admin', async () => {
+    // How payload-better-auth marks a request that came with a key instead of a session
+    const user = { ...actors.admin!, apiKeyScopes: ['posts:read'] }
+    for (const collection of ['users', 'form-responses'] as const) {
+      const found = payload.find({ collection, limit: 5, user, overrideAccess: false })
+      if (collection === 'users') expect((await found).docs.every((doc) => doc.id === user.id)).toBe(true)
+      else await expect(found).rejects.toMatchObject({ status: 403 })
+    }
+    await expect(createContent('pages', 'published', user, false)).rejects.toMatchObject({ status: 403 })
   })
 })
 
