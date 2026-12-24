@@ -91,6 +91,8 @@
 }
 
 .dark {
+  /* Date pickers, dropdowns and scrollbars too. */
+  color-scheme: dark;
   --background: oklch(14.5% 0 0deg);
   --foreground: oklch(98.5% 0 0deg);
   --card: oklch(17% 0 0deg);

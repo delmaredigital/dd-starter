@@ -1,8 +1,7 @@
 'use client'
 
 import { extendConfig, fullConfig } from '@delmaredigital/payload-puck/config/editor'
-import { createFormBlock } from '@delmaredigital/payload-forms/puck'
-import { siteFormStyle } from '@/components/SiteForm'
+import { formBlock } from './form'
 
 /**
  * Puck Editor Configuration
@@ -32,6 +31,6 @@ import { siteFormStyle } from '@/components/SiteForm'
  */
 export const puckConfig = extendConfig({
   base: fullConfig,
-  components: { Form: createFormBlock({ style: siteFormStyle }) },
+  components: { Form: formBlock },
   categories: { forms: { title: 'Forms', components: ['Form'] } },
 })

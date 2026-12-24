@@ -19,11 +19,17 @@ const loadForm = cache(async ({ params, searchParams }: Props) =>
 /** A page that is only a form, in the design chosen in the form builder. */
 export default async function FormPage(props: Props) {
   const form = await loadForm(props)
-  return form ? <PayloadForm form={form} fullPage /> : notFound()
+  if (!form) notFound()
+  return (
+    <main>
+      <PayloadForm form={form} fullPage />
+    </main>
+  )
 }
 
 export async function generateMetadata(props: Props): Promise<Metadata> {
   // The name in the admin panel is only for editors, so take the title visitors see.
-  const title = (await loadForm(props))?.definition.welcome?.title
+  const definition = (await loadForm(props))?.definition
+  const title = definition?.welcome?.title || definition?.pages[0]?.title
   return { title: typeof title === 'string' && title ? `${title} | DD Starter` : 'DD Starter' }
 }

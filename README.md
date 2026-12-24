@@ -132,10 +132,10 @@ The Page Tree view (`/admin/page-tree`) provides a visual interface for organizi
 ### Forms
 
 1. Go to **Forms** in the admin panel, create a form and publish it
-2. Drop the **Form** block on a page and choose it, or share its own address, `/forms/<id>`
+2. Drop the **Form** block on a page and choose it, or share its own address, `/forms/<id>`. Pages can't use addresses of that shape: a page `contact` in a folder `forms` would not open
 3. Read the answers under **Responses** in the form
 
-Forms can send emails after someone fills them in. For that, add an [email adapter](https://payloadcms.com/docs/email/overview) to `src/payload.config.ts`; until then, emails are only written to the server log. Asking visitors for files is off. Before you turn on [`uploads`](https://plugins.delmaredigital.com/docs/forms/questions#files), decide where the files go: everyone who has the address of a file in a public Blob store can open it.
+Forms can send emails after someone fills them in. For that, add an [email adapter](https://payloadcms.com/docs/email/overview) to `src/payload.config.ts` before you publish such a form: without one, no email goes out. Asking visitors for files is off. Before you turn on [`uploads`](https://plugins.delmaredigital.com/docs/forms/questions#files), decide where the files go: everyone who has the address of a file in a public Blob store can open it.
 
 ### Authentication and roles
 
@@ -147,7 +147,7 @@ Better Auth handles sign-in; Payload's admin panel manages users. Public sign-up
 | `user` | no | no | no | yes |
 | anonymous | no | no | no | yes |
 
-The first account created becomes `admin`; every later sign-up is a `user` and cannot set its own role. Users may change their own name and image; everything else on a user, email included, is for admins. If your site needs no accounts, close sign-up after creating yours: set `emailAndPassword: { enabled: true, disableSignUp: true }` in `src/lib/auth/config.ts`. Drafts, version history, the Page Tree endpoints, the job runner and draft preview are all admin-only. An API key, also an admin's, doesn't count as the person it belongs to: to let keys in, give a collection a rule with `requirePermission` from payload-better-auth. The access helpers live in `src/access/` and the integration tests in `tests/int/cms-access.int.spec.ts` pin this matrix.
+The first account created becomes `admin`; every later sign-up is a `user` and cannot set its own role. Users may change their own name and image; everything else on a user, email included, is for admins. If your site needs no accounts, close sign-up after creating yours: set `emailAndPassword: { enabled: true, disableSignUp: true }` in `src/lib/auth/config.ts`. Drafts, version history, the Page Tree endpoints, the job runner and draft preview are all admin-only. An API key, also an admin's, doesn't count as the person it belongs to: to let keys in, add `requirePermission` from payload-better-auth to a collection's rule, as `src/access/admin.ts` shows. The access helpers live in `src/access/` and the integration tests in `tests/int/cms-access.int.spec.ts` pin this matrix.
 
 ## Development
 
@@ -191,7 +191,7 @@ The `ci` script runs migrations before building, which is required for productio
 | `/api/cron/xp-limits-cleanup` | daily | Deletes expired experiment rate-limit rows |
 | `/api/cron/form-tasks` | every 15 minutes | Tries failed form follow-ups again, deletes responses that are due |
 
-On other hosts, call them from your own scheduler. The experiment rate limiter keys on Vercel's `x-vercel-forwarded-for` header; behind another proxy, update `addressBucket` in `src/experiments/rateLimit.ts` to read your trusted proxy's client-address header.
+On other hosts, call them from your own scheduler. The experiment rate limiter keys on Vercel's `x-vercel-forwarded-for` header; behind another proxy, update `addressBucket` in `src/experiments/rateLimit.ts` to read your trusted proxy's client-address header. Forms tell visitors apart by the last address in `x-forwarded-for`; with more than one proxy in front, set [`submissions.rateLimit.proxies`](https://plugins.delmaredigital.com/docs/forms/responses#rate-limits).
 
 ## Deploying with Docker
 

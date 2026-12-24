@@ -12,7 +12,12 @@ import type { User } from '@/payload-types'
  *   as a write boundary.
  *
  * Only a person who signed in counts. An admin's API key or an app's token
- * doesn't: give it a rule that names its permission, with `requirePermission`.
+ * doesn't. To let keys in as well, add their permission to this rule:
+ *
+ *   create: async (args) => isAdmin(args.req.user) || requirePermission('posts', 'write')(args)
+ *
+ * `requirePermission` alone would keep admins out, and `allowSessionOrPermission`
+ * lets in everyone who signed up.
  */
 export const isAdmin = (user: Pick<User, 'role'> | null | undefined): boolean =>
   user?.role === 'admin' && isSessionUser(user)

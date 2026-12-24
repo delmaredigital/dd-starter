@@ -7,7 +7,7 @@
 
 import { baseConfig, extendConfig } from '@delmaredigital/payload-puck/config'
 import { experimentsPuck } from '@delmaredigital/payload-experiments/puck'
-import { formBlock } from './form.server'
+import { formBlock } from './form'
 
 /**
  * Server-safe base configuration
