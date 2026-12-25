@@ -450,13 +450,10 @@ export interface Post {
   generateSlug?: boolean | null;
   slug: string;
   /**
-   * URL segment for this page (auto-generated from title if empty)
+   * Left empty, it comes from the title
    */
   pageSegment?: string | null;
   sortOrder?: number | null;
-  /**
-   * Previous URLs for this page (auto-tracked)
-   */
   slugHistory?:
     | {
         slug: string;
@@ -597,7 +594,7 @@ export interface FolderInterface {
   };
   folderType?: ('posts' | 'media' | 'pages')[] | null;
   /**
-   * URL path segment (e.g., "appeals" for /appeals/...)
+   * For example "appeals" in /appeals/...
    */
   pathSegment?: string | null;
   sortOrder?: number | null;
@@ -612,9 +609,13 @@ export interface Page {
   id: number;
   title: string;
   /**
-   * Auto-generated from folder path + page segment
+   * Comes from the folder and the last part of the URL below
    */
   slug: string;
+  /**
+   * Left empty, it comes from the title
+   */
+  pageSegment?: string | null;
   pageLayout: 'default' | 'full-width' | 'landing';
   editorVersion?: ('legacy' | 'puck') | null;
   isHomepage?: boolean | null;
@@ -664,14 +665,7 @@ export interface Page {
      */
     conversionValue?: number | null;
   };
-  /**
-   * URL segment for this page (auto-generated from title if empty)
-   */
-  pageSegment?: string | null;
   sortOrder?: number | null;
-  /**
-   * Previous URLs for this page (auto-tracked)
-   */
   slugHistory?:
     | {
         slug: string;
@@ -2066,6 +2060,7 @@ export interface PasskeysSelect<T extends boolean = true> {
 export interface PagesSelect<T extends boolean = true> {
   title?: T;
   slug?: T;
+  pageSegment?: T;
   pageLayout?: T;
   editorVersion?: T;
   isHomepage?: T;
@@ -2087,7 +2082,6 @@ export interface PagesSelect<T extends boolean = true> {
         conversionType?: T;
         conversionValue?: T;
       };
-  pageSegment?: T;
   sortOrder?: T;
   slugHistory?:
     | T

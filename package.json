@@ -34,7 +34,7 @@
     "@delmaredigital/payload-better-auth": "^0.41.0",
     "@delmaredigital/payload-experiments": "^0.5.6",
     "@delmaredigital/payload-forms": "^0.1.4",
-    "@delmaredigital/payload-page-tree": "^0.5.1",
+    "@delmaredigital/payload-page-tree": "^0.6.0",
     "@delmaredigital/payload-puck": "^0.16.0",
     "@payloadcms/admin-bar": "^3.97.0",
     "@payloadcms/db-postgres": "^3.97.0",

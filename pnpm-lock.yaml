@@ -31,8 +31,8 @@ importers:
         specifier: ^0.1.4
         version: 0.1.4(@payloadcms/ui@3.97.0(@types/react@19.3.4)(monaco-editor@0.58.0)(next@16.5.3(@babel/core@7.29.21)(@opentelemetry/api@1.10.0)(@playwright/test@1.66.1)(@types/node@26.6.12)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.77.4))(payload@3.97.0(graphql@16.15.0)(typescript@6.0.3))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@6.0.3))(next@16.5.3(@babel/core@7.29.21)(@opentelemetry/api@1.10.0)(@playwright/test@1.66.1)(@types/node@26.6.12)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.77.4))(payload@3.97.0(graphql@16.15.0)(typescript@6.0.3))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@delmaredigital/payload-page-tree':
-        specifier: ^0.5.1
-        version: 0.5.1(22fcb4e347f61b8d3c0272f612b8ce33)
+        specifier: ^0.6.0
+        version: 0.6.0(22fcb4e347f61b8d3c0272f612b8ce33)
       '@delmaredigital/payload-puck':
         specifier: ^0.16.0
         version: 0.16.0(cdc4022e574bd70860b5b098c4e0cce4)
@@ -490,14 +490,14 @@ packages:
       stripe:
         optional: true
 
-  '@delmaredigital/payload-page-tree@0.5.1':
-    resolution: {integrity: sha512-OHLqSIXKPz59et+CsCGNfbemqoROtATplUqtMYsNPhZWquQve83oOiuE7JPrpQVD0n2UnKafv1EF2Rn5UpT80g==}
+  '@delmaredigital/payload-page-tree@0.6.0':
+    resolution: {integrity: sha512-FMS5JJsW4GO3wN6g5q1LyImy3TvlPEKH93HYncPYFhC87NenUEx+iicum4S0FqjODkMSY4AMQ2O98YV0QD+fFg==}
     engines: {node: ^18.20.2 || >=20.9.0}
     peerDependencies:
-      '@payloadcms/next': ^3.40.0 || >=4.0.0-beta.15 <5.0.0
-      '@payloadcms/ui': ^3.40.0 || >=4.0.0-beta.15 <5.0.0
+      '@payloadcms/next': ^3.54.0 || >=4.0.0-beta.15 <5.0.0
+      '@payloadcms/ui': ^3.54.0 || >=4.0.0-beta.15 <5.0.0
       next: '>=14.0.0 || >=15.0.0 || >=16.0.0'
-      payload: ^3.40.0 || >=4.0.0-beta.15 <5.0.0
+      payload: ^3.54.0 || >=4.0.0-beta.15 <5.0.0
       react: '>=18.0.0 || >=19.0.0'
     peerDependenciesMeta:
       '@payloadcms/next':
@@ -6544,7 +6544,7 @@ snapshots:
     transitivePeerDependencies:
       - react-dom
 
-  '@delmaredigital/payload-page-tree@0.5.1(22fcb4e347f61b8d3c0272f612b8ce33)':
+  '@delmaredigital/payload-page-tree@0.6.0(22fcb4e347f61b8d3c0272f612b8ce33)':
     dependencies:
       next: 16.5.3(@babel/core@7.29.21)(@opentelemetry/api@1.10.0)(@playwright/test@1.66.1)(@types/node@26.6.12)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.77.4)
       payload: 3.97.0(graphql@16.15.0)(typescript@6.0.3)
