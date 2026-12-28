@@ -69,7 +69,7 @@ async function allow(scope: string, bucket: string, maxRequests: number, windowM
 
 /**
  * `pnpm dev` updates the database without migrations, so it would never get this table.
- * Keep it the same as in the `experiments` migration.
+ * Keep it the same as in the `init` migration.
  */
 export async function createRequestLimitsForDevelopment(): Promise<void> {
   if (process.env.NODE_ENV !== 'development') return
