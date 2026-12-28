@@ -33,7 +33,7 @@
     "@better-auth/passkey": "^1.7.32",
     "@delmaredigital/payload-better-auth": "^0.41.0",
     "@delmaredigital/payload-experiments": "^0.5.6",
-    "@delmaredigital/payload-forms": "^0.1.4",
+    "@delmaredigital/payload-forms": "^0.2.0",
     "@delmaredigital/payload-page-tree": "^0.6.0",
     "@delmaredigital/payload-puck": "^0.17.0",
     "@payloadcms/admin-bar": "^3.97.0",

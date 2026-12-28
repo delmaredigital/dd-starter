@@ -1209,6 +1209,15 @@ export interface FormResponse {
     | number
     | boolean
     | null;
+  chosen?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
   restricted?:
     | {
         [k: string]: unknown;
@@ -1251,6 +1260,15 @@ export interface FormResponse {
     | null;
   turn?: string | null;
   booking?: ('confirmed' | 'waiting' | 'canceled') | null;
+  takes?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
   later?:
     | {
         [k: string]: unknown;
@@ -1323,8 +1341,18 @@ export interface FormLock {
  */
 export interface FormPlace {
   id: string;
+  home?: string | null;
   revision: number;
   ledger:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  totals?:
     | {
         [k: string]: unknown;
       }
@@ -2249,6 +2277,7 @@ export interface FormResponsesSelect<T extends boolean = true> {
   form?: T;
   version?: T;
   answers?: T;
+  chosen?: T;
   restricted?: T;
   withheld?: T;
   status?: T;
@@ -2264,6 +2293,7 @@ export interface FormResponsesSelect<T extends boolean = true> {
   todo?: T;
   turn?: T;
   booking?: T;
+  takes?: T;
   later?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -2303,8 +2333,10 @@ export interface FormLocksSelect<T extends boolean = true> {
  */
 export interface FormPlacesSelect<T extends boolean = true> {
   id?: T;
+  home?: T;
   revision?: T;
   ledger?: T;
+  totals?: T;
   updatedAt?: T;
   createdAt?: T;
 }
