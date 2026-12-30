@@ -4,10 +4,12 @@ import { revalidatePath, revalidateTag } from 'next/cache'
 
 import type { Post } from '../../../payload-types'
 
+import { revalidateMenus } from '@/hooks/revalidateMenus'
+
 /** Next.js keeps track of decoded addresses, but leaves these two encoded. */
 const toPath = (slug: string) => `/posts/${slug.replace(/[#?]/g, encodeURIComponent)}`
 
-/** Refreshes the address of the post, its old ones, which redirect to it, and the lists of posts. */
+/** Refreshes the address of the post, its old ones, which redirect to it, the lists of posts and the menus. */
 const revalidate = (payload: Payload, ...posts: (Post | undefined)[]) => {
   const slugs = posts.flatMap((post) => [
     post?.slug,
@@ -23,6 +25,7 @@ const revalidate = (payload: Payload, ...posts: (Post | undefined)[]) => {
   revalidatePath('/posts/page/[pageNumber]', 'page')
   revalidateTag('posts-sitemap', { expire: 0 })
   revalidateTag('moved_posts', { expire: 0 })
+  revalidateMenus()
 }
 
 export const revalidatePost: CollectionAfterChangeHook<Post> = ({
