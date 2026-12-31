@@ -28,14 +28,14 @@ importers:
         specifier: ^0.5.6
         version: 0.5.6(538c52f2d4d4e2d48b82a83f054ef169)
       '@delmaredigital/payload-forms':
-        specifier: ^0.2.0
-        version: 0.2.0(@payloadcms/ui@3.97.0(@types/react@19.3.4)(monaco-editor@0.58.0)(next@16.5.3(@babel/core@7.29.21)(@opentelemetry/api@1.10.0)(@playwright/test@1.66.1)(@types/node@26.6.12)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.77.4))(payload@3.97.0(graphql@16.15.0)(typescript@6.0.3))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@6.0.3))(next@16.5.3(@babel/core@7.29.21)(@opentelemetry/api@1.10.0)(@playwright/test@1.66.1)(@types/node@26.6.12)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.77.4))(payload@3.97.0(graphql@16.15.0)(typescript@6.0.3))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        specifier: ^0.3.0
+        version: 0.3.0(@payloadcms/ui@3.97.0(@types/react@19.3.4)(monaco-editor@0.58.0)(next@16.5.3(@babel/core@7.29.21)(@opentelemetry/api@1.10.0)(@playwright/test@1.66.1)(@types/node@26.6.12)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.77.4))(payload@3.97.0(graphql@16.15.0)(typescript@6.0.3))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@6.0.3))(next@16.5.3(@babel/core@7.29.21)(@opentelemetry/api@1.10.0)(@playwright/test@1.66.1)(@types/node@26.6.12)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.77.4))(payload@3.97.0(graphql@16.15.0)(typescript@6.0.3))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@delmaredigital/payload-page-tree':
-        specifier: ^0.6.0
-        version: 0.6.0(22fcb4e347f61b8d3c0272f612b8ce33)
+        specifier: ^0.7.0
+        version: 0.7.0(22fcb4e347f61b8d3c0272f612b8ce33)
       '@delmaredigital/payload-puck':
-        specifier: ^0.19.0
-        version: 0.19.0(cdc4022e574bd70860b5b098c4e0cce4)
+        specifier: ^0.20.0
+        version: 0.20.0(cdc4022e574bd70860b5b098c4e0cce4)
       '@payloadcms/admin-bar':
         specifier: ^3.97.0
         version: 3.97.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -473,8 +473,8 @@ packages:
       '@puckeditor/core':
         optional: true
 
-  '@delmaredigital/payload-forms@0.2.0':
-    resolution: {integrity: sha512-Q8yf9eyGbuvU7L7uk9Ih4XUbf/inra/oPJXgPD+UUWj8Wj/6qqobYd1d7e2Vx3hcUdRStHg2SNUu0ZsRx03rJQ==}
+  '@delmaredigital/payload-forms@0.3.0':
+    resolution: {integrity: sha512-uNJChEN7xZBWGiAYYU8rFEfiGcJyUQjlZKS52ymwriEugnt0YWKqjryHwfHAGazEYjt3Z6daC7x9eMpgDeL8EA==}
     engines: {node: '>=22.23.5'}
     peerDependencies:
       '@payloadcms/ui': ^3.97.0 || >=4.0.0-beta.15 <5.0.0
@@ -490,8 +490,8 @@ packages:
       stripe:
         optional: true
 
-  '@delmaredigital/payload-page-tree@0.6.0':
-    resolution: {integrity: sha512-FMS5JJsW4GO3wN6g5q1LyImy3TvlPEKH93HYncPYFhC87NenUEx+iicum4S0FqjODkMSY4AMQ2O98YV0QD+fFg==}
+  '@delmaredigital/payload-page-tree@0.7.0':
+    resolution: {integrity: sha512-bClhY8B6CtvhfGrhc6N7T5UkUqt8tvTomAcsP+1Kaa7O9QQSVOBewEglatNs6gVsF9FcoZankKFVeIxWwxilfg==}
     engines: {node: ^18.20.2 || >=20.9.0}
     peerDependencies:
       '@payloadcms/next': ^3.54.0 || >=4.0.0-beta.15 <5.0.0
@@ -505,8 +505,8 @@ packages:
       '@payloadcms/ui':
         optional: true
 
-  '@delmaredigital/payload-puck@0.19.0':
-    resolution: {integrity: sha512-CNr6Qbe3i6r9BH+9cKojV25K/Kiy2tSTnt0S0TA7CNVsucEQMv3YKV2IEYXl9YhpVHYzA4VSimN9Npwa548PsQ==}
+  '@delmaredigital/payload-puck@0.20.0':
+    resolution: {integrity: sha512-7f7vtg5QpnPkFpp7FpHelmJjyN42FLnNeOO5oIhso50Xtifl1iLtI4zCu7JbUB+8gxcKhDnStarX+znuIr89MA==}
     engines: {node: '>=20.9.0'}
     peerDependencies:
       '@payloadcms/next': ^3.69.0 || >=4.0.0-beta.15 <5.0.0
@@ -6532,7 +6532,7 @@ snapshots:
     optionalDependencies:
       '@puckeditor/core': 0.24.3(@floating-ui/dom@1.8.1)(@types/node@26.6.12)(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(use-sync-external-store@1.7.0(react@19.3.1))
 
-  '@delmaredigital/payload-forms@0.2.0(@payloadcms/ui@3.97.0(@types/react@19.3.4)(monaco-editor@0.58.0)(next@16.5.3(@babel/core@7.29.21)(@opentelemetry/api@1.10.0)(@playwright/test@1.66.1)(@types/node@26.6.12)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.77.4))(payload@3.97.0(graphql@16.15.0)(typescript@6.0.3))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@6.0.3))(next@16.5.3(@babel/core@7.29.21)(@opentelemetry/api@1.10.0)(@playwright/test@1.66.1)(@types/node@26.6.12)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.77.4))(payload@3.97.0(graphql@16.15.0)(typescript@6.0.3))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@delmaredigital/payload-forms@0.3.0(@payloadcms/ui@3.97.0(@types/react@19.3.4)(monaco-editor@0.58.0)(next@16.5.3(@babel/core@7.29.21)(@opentelemetry/api@1.10.0)(@playwright/test@1.66.1)(@types/node@26.6.12)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.77.4))(payload@3.97.0(graphql@16.15.0)(typescript@6.0.3))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@6.0.3))(next@16.5.3(@babel/core@7.29.21)(@opentelemetry/api@1.10.0)(@playwright/test@1.66.1)(@types/node@26.6.12)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.77.4))(payload@3.97.0(graphql@16.15.0)(typescript@6.0.3))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
       '@dnd-kit/core': 6.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@dnd-kit/sortable': 10.0.0(@dnd-kit/core@6.3.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)
@@ -6544,7 +6544,7 @@ snapshots:
     transitivePeerDependencies:
       - react-dom
 
-  '@delmaredigital/payload-page-tree@0.6.0(22fcb4e347f61b8d3c0272f612b8ce33)':
+  '@delmaredigital/payload-page-tree@0.7.0(22fcb4e347f61b8d3c0272f612b8ce33)':
     dependencies:
       next: 16.5.3(@babel/core@7.29.21)(@opentelemetry/api@1.10.0)(@playwright/test@1.66.1)(@types/node@26.6.12)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.77.4)
       payload: 3.97.0(graphql@16.15.0)(typescript@6.0.3)
@@ -6560,7 +6560,7 @@ snapshots:
       - '@types/react'
       - react-dom
 
-  '@delmaredigital/payload-puck@0.19.0(cdc4022e574bd70860b5b098c4e0cce4)':
+  '@delmaredigital/payload-puck@0.20.0(cdc4022e574bd70860b5b098c4e0cce4)':
     dependencies:
       '@puckeditor/cloud-client': 0.10.1
       '@puckeditor/core': 0.24.3(@floating-ui/dom@1.8.1)(@types/node@26.6.12)(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(use-sync-external-store@1.7.0(react@19.3.1))

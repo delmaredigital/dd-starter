@@ -1,6 +1,7 @@
 import React, { Suspense } from 'react'
 import { after } from 'next/server'
 import type { Data } from '@puckeditor/core'
+import { resolvePuckData } from '@delmaredigital/payload-puck/integrations'
 import { HybridPageRenderer, type HybridPageData } from '@delmaredigital/payload-puck/render'
 import { ExperimentsProvider } from '@delmaredigital/payload-experiments/client'
 import {
@@ -11,8 +12,6 @@ import {
 } from '@delmaredigital/payload-experiments/rsc'
 import { getPayload } from 'payload'
 import config from '@payload-config'
-import { getFormsInPage } from '@delmaredigital/payload-forms'
-import { FormsProvider } from '@delmaredigital/payload-forms/react'
 import { serverRuntime } from '@/experiments/serverRuntime'
 import { puckServerConfig } from '@/puck/config.server'
 import { puckRenderLayouts } from '@/lib/puck/render-layouts'
@@ -26,22 +25,24 @@ type Props = {
 }
 
 async function Renderer({ page }: { page: HybridPageData }) {
-  // Sends the page's forms along with it, so visitors don't wait for them.
-  const forms = await getFormsInPage(await getPayload({ config }), page.puckData)
+  // Fills in what blocks only point to, such as a form, so visitors don't wait
+  // for it. The editor's Preview does the same through `renderConfig`.
+  const puckData = await resolvePuckData(page.puckData, {
+    payload: await getPayload({ config }),
+    page: { collection: 'pages', id: page.id as number },
+  })
 
   return (
-    <FormsProvider forms={forms}>
-      <HybridPageRenderer
-        page={page}
-        config={puckServerConfig}
-        layouts={puckRenderLayouts}
-        legacyRenderer={() => (
-          <div className="container py-16">
-            <p>This page uses a legacy format. Please edit it in the Puck editor to update.</p>
-          </div>
-        )}
-      />
-    </FormsProvider>
+    <HybridPageRenderer
+      page={{ ...page, puckData }}
+      config={puckServerConfig}
+      layouts={puckRenderLayouts}
+      legacyRenderer={() => (
+        <div className="container py-16">
+          <p>This page uses a legacy format. Please edit it in the Puck editor to update.</p>
+        </div>
+      )}
+    />
   )
 }
 

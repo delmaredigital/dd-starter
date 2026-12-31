@@ -98,6 +98,9 @@ export const plugins: Plugin[] = [
       hooks: { afterChange: [revalidatePage], afterDelete: [revalidateDeletedPage] },
     },
     layouts: puckLayoutOptions,
+    // The config pages render with, so Preview fills in blocks as the site does.
+    // A function: Payload's command line doesn't load the components.
+    renderConfig: () => import('@/puck/config.server').then((m) => m.puckServerConfig),
     // Built by 'build:puck-css' (Tailwind CLI) into public/ — same URL in dev
     // and production.
     // The experiments Test block's editor styles are copied there by the same
