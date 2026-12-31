@@ -4,8 +4,6 @@ import type { Theme } from '@/providers/Theme'
 
 import React, { createContext, useCallback, use, useState } from 'react'
 
-import canUseDOM from '@/utilities/canUseDOM'
-
 export interface ContextType {
   headerTheme?: Theme | null
   setHeaderTheme: (theme: Theme | null) => void
@@ -19,9 +17,9 @@ const initialContext: ContextType = {
 const HeaderThemeContext = createContext(initialContext)
 
 export const HeaderThemeProvider = ({ children }: { children: React.ReactNode }) => {
-  const [headerTheme, setThemeState] = useState<Theme | undefined | null>(
-    canUseDOM ? (document.documentElement.classList.contains('dark') ? 'dark' : 'light') : undefined,
-  )
+  // Starts empty on the server and in the browser alike: reading the page's theme
+  // here would make the two differ. Each page sets what its header needs.
+  const [headerTheme, setThemeState] = useState<Theme | null>(null)
 
   const setHeaderTheme = useCallback((themeToSet: Theme | null) => {
     setThemeState(themeToSet)
