@@ -8,8 +8,6 @@ import { Media } from './collections/Media'
 import { PuckTemplates } from './collections/PuckTemplates'
 import { Posts } from './collections/Posts'
 import { Users } from './collections/Users'
-import { Footer } from './Footer/config'
-import { Header } from './Header/config'
 import { createRequestLimitsForDevelopment } from '@/experiments/rateLimit'
 import { plugins } from './plugins'
 import { defaultLexical } from '@/fields/defaultLexical'
@@ -75,7 +73,6 @@ export default buildConfig({
       alwaysInsertFields: true,
     }),
   ],
-  globals: [Header, Footer],
   secret: process.env.PAYLOAD_SECRET,
   sharp,
   typescript: {

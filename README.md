@@ -51,6 +51,13 @@ A form builder in the admin panel, for contact forms, registrations and surveys.
 - A page of its own for every published form, at `/forms/<id>`, in the design chosen in the builder
 - Responses with an inbox, export and insights
 
+### [@delmaredigital/payload-menus](https://plugins.delmaredigital.com/docs/menus)
+A menu builder in the admin panel, for the header and footer.
+
+- Build menus under **Menus**, and see them on a desktop, a tablet and a phone while you work
+- Entries take the names and addresses of pages and posts, and leave out what isn't published
+- One entry can list the pages of a folder in the Page Tree
+
 ## Tech Stack
 
 - **Framework**: [Next.js 16](https://nextjs.org) (App Router)
@@ -129,6 +136,13 @@ src/
 
 The Page Tree view (`/admin/page-tree`) provides a visual interface for organizing your content. Drag pages to reorder or nest them within folders.
 
+### Header and footer
+
+1. Go to **Menus** in the admin panel and create a new one. **Header** and **Footer** are offered there
+2. Add pages, folders or links, and publish it
+
+Until you publish them, the header and footer only show the logo. Their code is in `src/Header` and `src/Footer`, and `src/utilities/siteMenus.ts` lists the menus the site shows.
+
 ### Forms
 
 1. Go to **Forms** in the admin panel, create a form and publish it
@@ -141,7 +155,7 @@ Forms can send emails after someone fills them in. For that, add an [email adapt
 
 Better Auth handles sign-in; Payload's admin panel manages users. Public sign-up is enabled, so the role model is deliberately strict:
 
-| Role | Admin panel | Author content (pages, posts, media, forms, globals, redirects, templates, folders) | Read form responses | Read published content, fill in forms |
+| Role | Admin panel | Author content (pages, posts, media, forms, menus, redirects, templates, folders) | Read form responses | Read published content, fill in forms |
 |------|-------------|------------------------------------------------------------------------------------|---------------------|---------------------------------------|
 | `admin` | yes | yes | yes | yes |
 | `user` | no | no | no | yes |

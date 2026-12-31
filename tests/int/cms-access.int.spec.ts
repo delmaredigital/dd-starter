@@ -245,21 +245,7 @@ describe.each(identities)('as %s', (identity) => {
     })
   })
 
-  describe.each(['header', 'footer'] as const)('%s global', (slug) => {
-    it('can read', async () => {
-      await expect(payload.findGlobal({ slug, user: user(), overrideAccess: false })).resolves.toBeDefined()
-    })
-
-    it(`${isAdmin ? 'can' : 'cannot'} update`, async () => {
-      const existing = await payload.findGlobal({ slug })
-      await expectAllowed(
-        payload.updateGlobal({ slug, data: { navItems: existing.navItems ?? [] }, user: user(), overrideAccess: false, context }),
-        isAdmin,
-      )
-    })
-  })
-
-  describe.each(['puck-templates', 'redirects', 'search', 'payload-folders'] as const)('%s collection', (slug) => {
+  describe.each(['puck-templates', 'redirects', 'search', 'payload-folders', 'menus'] as const)('%s collection', (slug) => {
     it(`${isAdmin ? 'grants' : 'denies'} write access`, async () => {
       const req = await localReq(identity)
       for (const operation of ['create', 'update', 'delete'] as const) {

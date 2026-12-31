@@ -181,3 +181,14 @@
   }
 }
 
+/* The menus of payload-menus, in the site's own colors. */
+.pm {
+  --pm-ink: var(--popover-foreground);
+  --pm-bg: var(--popover);
+  --pm-line: var(--border);
+  --pm-soft: var(--muted);
+  --pm-quiet: var(--muted-foreground);
+  --pm-button-bg: var(--primary);
+  --pm-button-ink: var(--primary-foreground);
+  --pm-radius: var(--radius);
+}

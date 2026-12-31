@@ -22,8 +22,11 @@ import { createExperimentsPlugin } from '@delmaredigital/payload-experiments'
 import { serverRuntime } from '@/experiments/serverRuntime'
 import { allowExperimentEvents } from '@/experiments/rateLimit'
 import { formsPlugin } from '@delmaredigital/payload-forms'
+import { menusPlugin } from '@delmaredigital/payload-menus'
+import { revalidateTag } from 'next/cache'
 
 import { Page, Post } from '@/payload-types'
+import { siteMenus } from '@/utilities/siteMenus'
 import { getPath } from '@/utilities/getPath'
 import { getServerSideURL } from '@/utilities/getURL'
 import { admin, isAdmin } from '@/access/admin'
@@ -145,6 +148,20 @@ export const plugins: Plugin[] = [
     access: { manage: admin },
     // Visitors get their reply at once; emails and webhooks go out after it.
     followUps: { background: (work) => after(work) },
+  }),
+  // Menus - the header and footer, built under Menus in the admin. After Page Tree
+  // and Puck, so that it hears about their collections.
+  menusPlugin({
+    collections: {
+      pages: true,
+      posts: { href: ({ doc }) => getPath('posts', { slug: doc.slug as string }) },
+    },
+    menus: siteMenus,
+    access: { manage: admin },
+    preview: { stylesheets: ['/puck-editor-styles.css'] },
+    onChange: ({ req }) => {
+      if (!req.context.disableRevalidate) revalidateTag('menus', { expire: 0 })
+    },
   }),
   // Redirects
   redirectsPlugin({

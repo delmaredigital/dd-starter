@@ -2,16 +2,14 @@ import type { CollectionAfterChangeHook, CollectionAfterDeleteHook } from 'paylo
 
 import { revalidateTag } from 'next/cache'
 
-import { revalidateMenus } from './revalidateMenus'
-
 /**
  * Pages are rendered for each visit, because A/B tests depend on the visitor.
- * Only the sitemap, the list of old addresses and the menus are cached.
+ * Only the sitemap and the list of old addresses are cached here. The menus are
+ * too, and hear about pages themselves: see `menusPlugin` in `src/plugins`.
  */
 const revalidate = () => {
   revalidateTag('pages-sitemap', { expire: 0 })
   revalidateTag('moved_pages', { expire: 0 })
-  revalidateMenus()
 }
 
 export const revalidatePage: CollectionAfterChangeHook = ({

@@ -1,49 +1,43 @@
 'use client'
+import { Menu } from '@delmaredigital/payload-menus/next'
+import type { MenuData } from '@delmaredigital/payload-menus/react'
 import { useHeaderTheme } from '@/providers/HeaderTheme'
+import { SearchIcon } from 'lucide-react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import React, { useEffect, useState } from 'react'
-
-import type { Header } from '@/payload-types'
+import React, { useEffect } from 'react'
 
 import { Logo } from '@/components/Logo/Logo'
-import { HeaderNav } from './Nav'
+import { useMenu } from '@/hooks/useMenu'
 
 interface HeaderClientProps {
-  data?: Header
+  /** Built under Menus in the admin, with the key `header`. */
+  menu?: MenuData | null
 }
 
-export const HeaderClient: React.FC<HeaderClientProps> = ({ data: initialData }) => {
-  const [data, setData] = useState<Header | null>(initialData || null)
+export const HeaderClient: React.FC<HeaderClientProps> = ({ menu: given }) => {
+  const menu = useMenu('header', given)
   const { headerTheme, setHeaderTheme } = useHeaderTheme()
   const pathname = usePathname()
-
-  // Fetch data client-side if not provided (e.g., in Puck editor iframe)
-  useEffect(() => {
-    if (!initialData) {
-      fetch('/api/globals/header')
-        .then((res) => res.json())
-        .then((fetchedData) => setData(fetchedData))
-        .catch((err) => console.error('Failed to fetch header data:', err))
-    }
-  }, [initialData])
 
   useEffect(() => {
     setHeaderTheme(null)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [pathname])
 
-  if (!data) {
-    return null
-  }
-
   return (
     <header className={`container relative z-20 ${headerTheme === 'dark' ? 'dark' : ''}`}>
-      <div className="py-8 flex justify-between">
+      <div className="py-8 flex items-center justify-between gap-6">
         <Link href="/">
           <Logo loading="eager" priority="high" className="invert dark:invert-0" />
         </Link>
-        <HeaderNav data={data} />
+        <div className="flex items-center gap-3">
+          <Menu menu={menu} label="Main" />
+          <Link href="/search">
+            <span className="sr-only">Search</span>
+            <SearchIcon className="w-5 text-primary" />
+          </Link>
+        </div>
       </div>
     </header>
   )
