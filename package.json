@@ -36,7 +36,7 @@
     "@delmaredigital/payload-forms": "^0.3.1",
     "@delmaredigital/payload-menus": "^0.1.1",
     "@delmaredigital/payload-page-tree": "^0.7.0",
-    "@delmaredigital/payload-puck": "^0.20.0",
+    "@delmaredigital/payload-puck": "^0.20.1",
     "@payloadcms/admin-bar": "^3.97.0",
     "@payloadcms/db-postgres": "^3.97.0",
     "@payloadcms/live-preview-react": "^3.97.0",

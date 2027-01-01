@@ -37,8 +37,8 @@ importers:
         specifier: ^0.7.0
         version: 0.7.0(22fcb4e347f61b8d3c0272f612b8ce33)
       '@delmaredigital/payload-puck':
-        specifier: ^0.20.0
-        version: 0.20.0(cdc4022e574bd70860b5b098c4e0cce4)
+        specifier: ^0.20.1
+        version: 0.20.1(cdc4022e574bd70860b5b098c4e0cce4)
       '@payloadcms/admin-bar':
         specifier: ^3.97.0
         version: 3.97.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -523,8 +523,8 @@ packages:
       '@payloadcms/ui':
         optional: true
 
-  '@delmaredigital/payload-puck@0.20.0':
-    resolution: {integrity: sha512-7f7vtg5QpnPkFpp7FpHelmJjyN42FLnNeOO5oIhso50Xtifl1iLtI4zCu7JbUB+8gxcKhDnStarX+znuIr89MA==}
+  '@delmaredigital/payload-puck@0.20.1':
+    resolution: {integrity: sha512-sRXtH+ecqr82yw7GeMnOA34yysMxDUy2Y6GF8anm0S/AeB0xZV07RK5UTzhSsqXHUDVv3GBZ8FxPzEbPp+sX4A==}
     engines: {node: '>=20.9.0'}
     peerDependencies:
       '@payloadcms/next': ^3.69.0 || >=4.0.0-beta.15 <5.0.0
@@ -6589,7 +6589,7 @@ snapshots:
       - '@types/react'
       - react-dom
 
-  '@delmaredigital/payload-puck@0.20.0(cdc4022e574bd70860b5b098c4e0cce4)':
+  '@delmaredigital/payload-puck@0.20.1(cdc4022e574bd70860b5b098c4e0cce4)':
     dependencies:
       '@puckeditor/cloud-client': 0.10.1
       '@puckeditor/core': 0.24.3(@floating-ui/dom@1.8.1)(@types/node@26.6.12)(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(use-sync-external-store@1.7.0(react@19.3.1))
