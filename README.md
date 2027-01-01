@@ -57,6 +57,7 @@ A menu builder in the admin panel, for the header and footer.
 - Build menus under **Menus**, and see them on a desktop, a tablet and a phone while you work
 - Entries take the names and addresses of pages and posts, and leave out what isn't published
 - One entry can list the pages of a folder in the Page Tree
+- **Menu block** in the Puck editor, for a menu on a page itself
 
 ## Tech Stack
 

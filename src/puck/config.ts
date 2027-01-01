@@ -2,6 +2,7 @@
 
 import { extendConfig, fullConfig } from '@delmaredigital/payload-puck/config/editor'
 import { formBlock } from './form'
+import { menuBlock } from './menu'
 
 /**
  * Puck Editor Configuration
@@ -12,7 +13,7 @@ import { formBlock } from './form'
  * - Button, Image, Video
  * - Spacer, Divider
  *
- * and a Form block, which shows a form built under Forms in the admin.
+ * and two blocks for what is built in the admin: a Form and a Menu.
  *
  * Extend this with custom components as needed:
  *
@@ -31,6 +32,9 @@ import { formBlock } from './form'
  */
 export const puckConfig = extendConfig({
   base: fullConfig,
-  components: { Form: formBlock },
-  categories: { forms: { title: 'Forms', components: ['Form'] } },
+  components: { Form: formBlock, Menu: menuBlock },
+  categories: {
+    forms: { title: 'Forms', components: ['Form'] },
+    menus: { title: 'Menus', components: ['Menu'] },
+  },
 })
