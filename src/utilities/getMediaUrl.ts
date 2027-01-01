@@ -1,24 +1,10 @@
-import { getClientSideURL } from '@/utilities/getURL'
-
 /**
- * Processes media resource URL to ensure proper formatting
- * @param url The original URL from the resource
- * @param cacheTag Optional cache tag to append to the URL
- * @returns Properly formatted URL with cache tag if provided
+ * The address of a file, with the date of its last change so that browsers load a new version.
+ *
+ * Addresses on this site stay relative. Next.js then reads the picture itself, by `localPatterns`
+ * in next.config.ts. With the site's full address it refuses pictures on localhost.
  */
 export const getMediaUrl = (url: string | null | undefined, cacheTag?: string | null): string => {
   if (!url) return ''
-
-  if (cacheTag && cacheTag !== '') {
-    cacheTag = encodeURIComponent(cacheTag)
-  }
-
-  // Check if URL already has http/https protocol
-  if (url.startsWith('http://') || url.startsWith('https://')) {
-    return cacheTag ? `${url}?${cacheTag}` : url
-  }
-
-  // Otherwise prepend client-side URL
-  const baseUrl = getClientSideURL()
-  return cacheTag ? `${baseUrl}${url}?${cacheTag}` : `${baseUrl}${url}`
+  return cacheTag ? `${url}?${encodeURIComponent(cacheTag)}` : url
 }

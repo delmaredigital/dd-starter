@@ -223,9 +223,10 @@ The build reads the database, so migrate it first. Then pass your settings twice
 ```bash
 pnpm payload migrate
 docker build --secret id=env,src=.env.local -t my-site .
-docker run --env-file .env.local -p 3000:3000 my-site
+docker run --env-file .env.local -v my-site-media:/app/public/media -p 3000:3000 my-site
 ```
 
+- The volume keeps uploaded files. Without it, a new container starts without them. With `BLOB_READ_WRITE_TOKEN`, they go to Vercel Blob instead.
 - The image holds no secrets, so it does not start without settings. Give a hosting service the same variables in its own settings.
 - `NEXT_PUBLIC_*` values are public and fixed when you build. Build again to change them.
 - A/B tests show everyone the Original until the site knows its visitors' addresses. Outside Vercel, set the header in `src/experiments/rateLimit.ts`, as the end of [Deploying to Vercel](#deploying-to-vercel) says.

@@ -52,6 +52,9 @@ COPY --from=builder /app/public ./public
 RUN mkdir .next
 RUN chown nextjs:nodejs .next
 
+# Uploads go here when there is no BLOB_READ_WRITE_TOKEN. Mount a volume, or a new container loses them
+RUN mkdir -p public/media && chown nextjs:nodejs public/media
+
 # Automatically leverage output traces to reduce image size
 # https://nextjs.org/docs/advanced-features/output-file-tracing
 COPY --from=builder --chown=nextjs:nodejs /app/.next/standalone ./
