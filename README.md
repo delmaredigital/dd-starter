@@ -139,7 +139,7 @@ The Page Tree view (`/admin/page-tree`) provides a visual interface for organizi
 
 ### Header and footer
 
-1. Go to **Menus** in the admin panel and create a new one. **Header** and **Footer** are offered there
+1. Go to **Menus** in the admin panel and create a new one. Under **Where it shows**, choose **Header** or **Footer**
 2. Add pages, folders or links, and publish it
 
 Until you publish them, the header and footer only show the logo. Their code is in `src/Header` and `src/Footer`, and `src/utilities/siteMenus.ts` lists the menus the site shows.

@@ -1,4 +1,4 @@
-/** The menus this site shows. The plugin offers them to whoever creates a menu. */
+/** The menus this site shows. Editors choose which menu is in each. */
 export const siteMenus = [
   { key: 'header', title: 'Header' },
   { key: 'footer', title: 'Footer', layout: 'columns' },

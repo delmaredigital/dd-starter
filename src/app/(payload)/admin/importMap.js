@@ -35,6 +35,7 @@ import { FormResponses as FormResponses_ef12de6071539a8bd68965369a53c98b } from 
 import { FormInsights as FormInsights_ef12de6071539a8bd68965369a53c98b } from '@delmaredigital/payload-forms/admin'
 import { FormDetails as FormDetails_ef12de6071539a8bd68965369a53c98b } from '@delmaredigital/payload-forms/admin'
 import { AnswersField as AnswersField_ef12de6071539a8bd68965369a53c98b } from '@delmaredigital/payload-forms/admin'
+import { PlaceCell as PlaceCell_0e77a61ef22a2644e20ba5544a52db6d } from '@delmaredigital/payload-menus/rsc'
 import { MenuBuilder as MenuBuilder_e31bc7f9c58f224c54c46cc97b59301d } from '@delmaredigital/payload-menus/admin'
 import { LinkToDoc as LinkToDoc_aead06e4cbf6b2620c5c51c9ab283634 } from '@payloadcms/plugin-search/client'
 import { ReindexButton as ReindexButton_aead06e4cbf6b2620c5c51c9ab283634 } from '@payloadcms/plugin-search/client'
@@ -91,6 +92,7 @@ export const importMap = {
   "@delmaredigital/payload-forms/admin#FormInsights": FormInsights_ef12de6071539a8bd68965369a53c98b,
   "@delmaredigital/payload-forms/admin#FormDetails": FormDetails_ef12de6071539a8bd68965369a53c98b,
   "@delmaredigital/payload-forms/admin#AnswersField": AnswersField_ef12de6071539a8bd68965369a53c98b,
+  "@delmaredigital/payload-menus/rsc#PlaceCell": PlaceCell_0e77a61ef22a2644e20ba5544a52db6d,
   "@delmaredigital/payload-menus/admin#MenuBuilder": MenuBuilder_e31bc7f9c58f224c54c46cc97b59301d,
   "@payloadcms/plugin-search/client#LinkToDoc": LinkToDoc_aead06e4cbf6b2620c5c51c9ab283634,
   "@payloadcms/plugin-search/client#ReindexButton": ReindexButton_aead06e4cbf6b2620c5c51c9ab283634,
