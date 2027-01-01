@@ -1,11 +1,11 @@
 # DD Starter
 
-A modern Payload CMS starter template featuring visual page editing, hierarchical content management, and enhanced authentication. Built and maintained by [Delmare Digital](https://delmaredigital.com).
+A Payload CMS and Next.js starter with visual page editing, a page tree, a form builder, a menu builder, A/B tests and Better Auth. Built and maintained by [Delmare Digital](https://delmaredigital.com).
 
-This template serves as a working demonstration of the `@delmaredigital` plugin ecosystem for Payload CMS.
+All six [Delmare Digital plugins](https://plugins.delmaredigital.com/starter) are set up in it, so you can try them together.
 
 <p align="center">
-  <a href="https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fdelmaredigital%2Fdd-starter&project-name=my-payload-site&build-command=pnpm%20run%20ci&env=PAYLOAD_SECRET,BETTER_AUTH_SECRET,XP_SECRET,CRON_SECRET,PREVIEW_SECRET&stores=%5B%7B%22type%22%3A%22integration%22%2C%22protocol%22%3A%22storage%22%2C%22productSlug%22%3A%22neon%22%2C%22integrationSlug%22%3A%22neon%22%7D%2C%7B%22type%22%3A%22blob%22%7D%5D"><img src="https://vercel.com/button" alt="Deploy with Vercel" height="32"></a>
+  <a href="https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fdelmaredigital%2Fdd-starter&project-name=my-payload-site&build-command=pnpm%20run%20ci&env=PAYLOAD_SECRET,BETTER_AUTH_SECRET,XP_SECRET,CRON_SECRET,PREVIEW_SECRET&envDescription=Five%20secrets%20of%20your%20own.%20Use%20a%20different%20random%20value%20of%20at%20least%2032%20characters%20for%20each%2C%20such%20as%20from%3A%20openssl%20rand%20-hex%2032&envLink=https%3A%2F%2Fgithub.com%2Fdelmaredigital%2Fdd-starter%23environment-variables&stores=%5B%7B%22type%22%3A%22integration%22%2C%22protocol%22%3A%22storage%22%2C%22productSlug%22%3A%22neon%22%2C%22integrationSlug%22%3A%22neon%22%7D%2C%7B%22type%22%3A%22blob%22%7D%5D"><img src="https://vercel.com/button" alt="Deploy with Vercel" height="32"></a>
 </p>
 
 ## Included Plugins
@@ -94,6 +94,14 @@ A menu builder in the admin panel, for the header and footer.
    The database schema is automatically synced in development mode (push mode).
 
 ### Environment Variables
+
+Each secret needs a random value of its own. This prints all five, ready for `.env.local` or for your hosting service:
+
+```bash
+for name in PAYLOAD_SECRET BETTER_AUTH_SECRET XP_SECRET CRON_SECRET PREVIEW_SECRET; do echo "$name=$(openssl rand -hex 32)"; done
+```
+
+`pnpm dev` and `pnpm build` stop and name the setting if the site can't run without it.
 
 Required:
 - `POSTGRES_URL` - PostgreSQL connection string

@@ -1,7 +1,7 @@
 {
   "name": "dd-starter",
   "version": "1.0.0",
-  "description": "Delmare Digital starter template for Payload CMS",
+  "description": "Payload CMS and Next.js starter with Puck page editing, a page tree, forms, menus, A/B tests and Better Auth",
   "license": "MIT",
   "type": "module",
   "scripts": {
