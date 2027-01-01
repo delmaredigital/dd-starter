@@ -14,6 +14,8 @@ const NEXT_PUBLIC_SERVER_URL =
 
 const nextConfig: NextConfig = {
   images: {
+    // Uploads, whose address ends in the date of their last change, and files in public/
+    localPatterns: [{ pathname: '/api/media/file/**' }, { pathname: '/**', search: '' }],
     remotePatterns: [
       ...[NEXT_PUBLIC_SERVER_URL].map((item) => {
         const url = new URL(item)

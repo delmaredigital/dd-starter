@@ -228,9 +228,10 @@ The build reads the database, so migrate it first. Then pass your settings twice
 ```bash
 pnpm payload migrate
 docker build --secret id=env,src=.env.local -t my-site .
-docker run --env-file .env.local -p 3000:3000 my-site
+docker run --env-file .env.local -v my-site-media:/app/public/media -p 3000:3000 my-site
 ```
 
+- The volume keeps uploaded files. Without it, a new container starts without them. With `BLOB_READ_WRITE_TOKEN`, they go to Vercel Blob instead.
 - The image holds no secrets, so it does not start without settings. Give a hosting service the same variables in its own settings.
 - `NEXT_PUBLIC_*` values are public and fixed when you build. Build again to change them.
 - A/B tests show everyone the Original until the site knows its visitors' addresses. Outside Vercel, set the header in `src/experiments/rateLimit.ts`, as the end of [Deploying to Vercel](#deploying-to-vercel) says.
@@ -238,6 +239,40 @@ docker run --env-file .env.local -p 3000:3000 my-site
 - `POSTGRES_URL` must be reachable from inside Docker: use `host.docker.internal` instead of `localhost` for a database on your computer.
 
 > **Did you build an image from this template before December 23, 2026?** If your project folder had a `.env` or `.env.production` file and you had set `output: 'standalone'`, as the Dockerfile asked, that file is inside the image, secrets included. If you pushed the image to a registry or gave it to anyone, change every secret in the file, the database password too. Then take over the new `Dockerfile` and `.dockerignore`, and delete the old images. A `.env.local` file was not copied into the final image, but it is in the build stage, so do the same if you pushed that stage or its build cache.
+
+## Moving a Payload 3 site to this branch
+
+Try it on a copy of your database first. Tested with a site made from this template on Payload 3.97 and Postgres: pages, drafts, menus, forms, responses, pictures, redirects and passwords were all there afterwards.
+
+Before you start, your migrations on Payload 3 must be complete: `pnpm payload migrate:create --skip-empty` creates nothing and says "Cancelled". Back up the database, and stop the site until you are done. If `pnpm dev` has ever used this database, remove the mark it leaves, or `migrate` asks about data loss:
+
+```bash
+psql "$POSTGRES_URL" -c "DELETE FROM payload_migrations WHERE batch = -1"
+```
+
+**If you never made a migration of your own,** take over this branch with its three `20270101_*` migrations and run them:
+
+```bash
+pnpm payload migrate
+```
+
+**If you have migrations of your own,** leave those three files out, also in `src/migrations/index.ts`. They don't know your tables. Create yours in this order:
+
+```bash
+pnpm payload migrate:create --file @payloadcms/db-postgres/row-ids
+pnpm payload migrate:create --file @payloadcms/db-postgres/sizes-to-variants
+pnpm payload migrate:create payload_4              # asks about payload_jobs: choose "create column" each time
+pnpm payload migrate
+pnpm payload migrate:create check --skip-empty     # must create nothing (it says "Cancelled")
+```
+
+Without the second step, the sizes of your pictures would be lost. If your site has several languages and drafts, also [keep your pages published](https://plugins.delmaredigital.com/docs/payload-4-published-status).
+
+Don't start `pnpm dev` before the migrations have run.
+
+## What was tested
+
+On Payload 4.0.0-beta.15: signing in with a password and a passkey, editing and publishing pages, menus, forms, a running A/B test, the Docker image, and the move from Payload 3. **Not tested:** Vercel Blob with a real token.
 
 ## Database Migrations
 

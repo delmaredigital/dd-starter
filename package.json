@@ -5,7 +5,7 @@
   "license": "MIT",
   "type": "module",
   "scripts": {
-    "build": "pnpm build:puck-css && cross-env NODE_OPTIONS=--no-deprecation payload build",
+    "build": "pnpm build:puck-css && cross-env NODE_OPTIONS=--no-deprecation next build",
     "build:puck-css": "tailwindcss -i './src/app/(frontend)/globals.css' -o './public/puck-editor-styles.css' && node -e \"require('node:fs').copyFileSync(require.resolve('@delmaredigital/payload-experiments/puck/editor.css'), 'public/xp-puck-editor.css')\"",
     "check": "pnpm exec tsc --noEmit && pnpm lint",
     "ci": "payload migrate && pnpm build",
@@ -69,7 +69,7 @@
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-hook-form": "^7.93.0",
-    "sharp": "^0.35.5",
+    "sharp": "^0.35.6",
     "tailwind-merge": "^3.7.3"
   },
   "devDependencies": {
@@ -119,7 +119,8 @@
       "@esbuild-kit/core-utils>esbuild": "^0.25.12",
       "@lexical/headless>happy-dom": "^21.0.4",
       "@tailwindcss/typography>postcss-selector-parser": "^6.1.6",
-      "qler>uuid": "^11.1.1"
+      "qler>uuid": "^11.1.1",
+      "@payloadcms/transformer-sharp>sharp": "^0.35.6"
     }
   }
 }
