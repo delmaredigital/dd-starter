@@ -1,5 +1,7 @@
 # Custom Components in Payload CMS
 
+> **Payload 4:** this file was written for Payload 3. Where it differs from `AGENTS.md` or `node_modules/payload/skills/payload/`, those are right.
+
 Custom Components allow you to fully customize the Admin Panel by swapping in your own React components. You can replace nearly every part of the interface or add entirely new functionality.
 
 ## Component Types

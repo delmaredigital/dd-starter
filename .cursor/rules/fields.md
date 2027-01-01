@@ -10,8 +10,7 @@ tags: [payload, fields, validation, conditional]
 
 ```typescript
 // Auto-generate slugs
-import { slugField } from 'payload'
-slugField({ fieldToUse: 'title' })
+{ name: 'slug', type: 'slug', useAsSlug: 'title' }
 
 // Relationship with filtering
 {

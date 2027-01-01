@@ -502,7 +502,7 @@ console.log('Public access result:', testAccess.docs.length)
 10. **Document Intent**: Add comments explaining complex access rules
 11. **Avoid Secrets in Client**: Never expose sensitive logic to client-side
 12. **Handle Errors Gracefully**: Access functions should return `false` on error, not throw
-13. **Test Local API**: Remember to set `overrideAccess: false` when testing
+13. **Test Local API**: `overrideAccess` must be `false`, the default, when testing
 14. **Consider Performance**: Measure impact of async operations
 15. **Principle of Least Privilege**: Grant minimum access required
 

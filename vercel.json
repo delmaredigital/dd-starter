@@ -1,5 +1,10 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "git": {
+    "deploymentEnabled": {
+      "payload-4": false
+    }
+  },
   "schedules": {
     "payload-jobs": {
       "schedule": "0 0 * * *",

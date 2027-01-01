@@ -17,29 +17,30 @@ These are the three most critical security patterns that MUST be followed in eve
 // ❌ SECURITY BUG: Passes user but ignores their permissions
 await payload.find({
   collection: 'posts',
-  user: someUser, // Access control is BYPASSED!
+  user: someUser,
+  overrideAccess: true, // Access control is BYPASSED!
 })
 
 // ✅ SECURE: Actually enforces the user's permissions
 await payload.find({
   collection: 'posts',
   user: someUser,
-  overrideAccess: false, // REQUIRED for access control
+  overrideAccess: false, // The default
 })
 
 // ✅ Administrative operation (intentional bypass)
 await payload.find({
   collection: 'posts',
-  // No user, overrideAccess defaults to true
+  overrideAccess: true,
 })
 ```
 
 **When to use each:**
 
-- `overrideAccess: true` (default) - Server-side operations you trust (cron jobs, system tasks)
-- `overrideAccess: false` - When operating on behalf of a user (API routes, webhooks)
+- `overrideAccess: true` - Server-side operations you trust (cron jobs, system tasks)
+- `overrideAccess: false` (default) - When operating on behalf of a user (API routes, webhooks)
 
-**Rule**: When passing `user` to Local API, ALWAYS set `overrideAccess: false`
+**Rule**: When passing `user` to Local API, NEVER set `overrideAccess: true`
 
 ## 2. Transaction Safety in Hooks
 

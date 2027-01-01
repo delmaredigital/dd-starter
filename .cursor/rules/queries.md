@@ -123,27 +123,27 @@ const count = await payload.count({
 
 ## Access Control in Local API
 
-**CRITICAL**: Local API bypasses access control by default (`overrideAccess: true`).
+**CRITICAL**: Local API enforces access control by default (`overrideAccess: false`). `overrideAccess: true` bypasses it.
 
 ```typescript
 // ❌ WRONG: User is passed but access control is bypassed
 const posts = await payload.find({
   collection: 'posts',
   user: currentUser,
-  // Result: Operation runs with ADMIN privileges
+  overrideAccess: true, // Result: Operation runs with ADMIN privileges
 })
 
 // ✅ CORRECT: Respects user's access control permissions
 const posts = await payload.find({
   collection: 'posts',
   user: currentUser,
-  overrideAccess: false, // Required to enforce access control
+  overrideAccess: false, // The default
 })
 
 // Administrative operation (intentionally bypass access control)
 const allPosts = await payload.find({
   collection: 'posts',
-  // No user parameter, overrideAccess defaults to true
+  overrideAccess: true,
 })
 ```
 

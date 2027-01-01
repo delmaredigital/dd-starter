@@ -1,11 +1,13 @@
-# DD Starter
+# DD Starter for Payload 4 (beta)
+
+> **This branch runs Payload 4.0.0-beta.15.** Payload 4 is not finished, and each new beta can need changes and migrations. For a site that is going live, use the [`main` branch](https://github.com/delmaredigital/dd-starter), which runs Payload 3.
 
 A Payload CMS and Next.js starter with visual page editing, a page tree, a form builder, a menu builder, A/B tests and Better Auth. Built and maintained by [Delmare Digital](https://delmaredigital.com).
 
 All six [Delmare Digital plugins](https://plugins.delmaredigital.com/starter) are set up in it, so you can try them together.
 
 <p align="center">
-  <a href="https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fdelmaredigital%2Fdd-starter&project-name=my-payload-site&build-command=pnpm%20run%20ci&env=PAYLOAD_SECRET,BETTER_AUTH_SECRET,XP_SECRET,CRON_SECRET,PREVIEW_SECRET&envDescription=Five%20secrets%20of%20your%20own.%20Use%20a%20different%20random%20value%20of%20at%20least%2032%20characters%20for%20each%2C%20such%20as%20from%3A%20openssl%20rand%20-hex%2032&envLink=https%3A%2F%2Fgithub.com%2Fdelmaredigital%2Fdd-starter%23environment-variables&stores=%5B%7B%22type%22%3A%22integration%22%2C%22protocol%22%3A%22storage%22%2C%22productSlug%22%3A%22neon%22%2C%22integrationSlug%22%3A%22neon%22%7D%2C%7B%22type%22%3A%22blob%22%7D%5D"><img src="https://vercel.com/button" alt="Deploy with Vercel" height="32"></a>
+  <a href="https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fdelmaredigital%2Fdd-starter%2Ftree%2Fpayload-4&project-name=my-payload-site&build-command=pnpm%20run%20ci&env=PAYLOAD_SECRET,BETTER_AUTH_SECRET,XP_SECRET,CRON_SECRET,PREVIEW_SECRET&envDescription=Five%20secrets%20of%20your%20own.%20Use%20a%20different%20random%20value%20of%20at%20least%2032%20characters%20for%20each%2C%20such%20as%20from%3A%20openssl%20rand%20-hex%2032&envLink=https%3A%2F%2Fgithub.com%2Fdelmaredigital%2Fdd-starter%2Fblob%2Fpayload-4%2FREADME.md%23environment-variables&stores=%5B%7B%22type%22%3A%22integration%22%2C%22protocol%22%3A%22storage%22%2C%22productSlug%22%3A%22neon%22%2C%22integrationSlug%22%3A%22neon%22%7D%2C%7B%22type%22%3A%22blob%22%7D%5D"><img src="https://vercel.com/button" alt="Deploy with Vercel" height="32"></a>
 </p>
 
 ## Included Plugins
@@ -62,7 +64,7 @@ A menu builder in the admin panel, for the header and footer.
 ## Tech Stack
 
 - **Framework**: [Next.js 16](https://nextjs.org) (App Router)
-- **CMS**: [Payload CMS 3](https://payloadcms.com)
+- **CMS**: [Payload CMS 4](https://payloadcms.com) (beta)
 - **Database**: PostgreSQL (`@payloadcms/db-postgres`; Neon on Vercel)
 - **Styling**: [Tailwind CSS v4](https://tailwindcss.com)
 - **Storage**: Vercel Blob Storage
@@ -71,13 +73,16 @@ A menu builder in the admin panel, for the header and footer.
 
 ### Prerequisites
 
-- Node.js 22.23.5+, 24.22.3+ or 26.13.1+ (CI and the Dockerfile use Node 26)
+- Node.js 24.22.3+ or 26.13.1+ (CI and the Dockerfile use Node 26)
 - pnpm
 - PostgreSQL database, or Docker: `docker compose up -d` starts one at `postgresql://postgres@localhost:54320/dd_starter`
 
 ### Installation
 
-1. Clone the repository
+1. Clone this branch:
+   ```bash
+   git clone -b payload-4 https://github.com/delmaredigital/dd-starter.git
+   ```
 2. Copy environment variables:
    ```bash
    cp .env.example .env.local

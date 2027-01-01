@@ -203,20 +203,21 @@ export const Posts: CollectionConfig = {
 
 ## Important Notes
 
-1. **Local API Default**: Access control is **skipped by default** in Local API (`overrideAccess: true`). When passing a `user` parameter, you must set `overrideAccess: false`:
+1. **Local API Default**: Access control is **enforced by default** in Local API (`overrideAccess: false`). When passing a `user` parameter, never set `overrideAccess: true`:
 
 ```typescript
 // ❌ WRONG: Passes user but bypasses access control
 await payload.find({
   collection: 'posts',
   user: someUser,
+  overrideAccess: true,
 })
 
 // ✅ CORRECT: Respects the user's permissions
 await payload.find({
   collection: 'posts',
   user: someUser,
-  overrideAccess: false, // Required to enforce access control
+  overrideAccess: false, // The default
 })
 ```
 

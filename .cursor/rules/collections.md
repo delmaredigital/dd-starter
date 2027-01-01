@@ -6,6 +6,8 @@ tags: [payload, collections, auth, upload, drafts]
 
 # Payload CMS Collections
 
+> **Payload 4:** this file was written for Payload 3. Where it differs from `AGENTS.md` or `node_modules/payload/skills/payload/`, those are right.
+
 ## Basic Collection
 
 ```typescript

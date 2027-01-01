@@ -6,6 +6,8 @@ tags: [payload, database, mongodb, postgres, sqlite, transactions]
 
 # Payload CMS Adapters
 
+> **Payload 4:** this file was written for Payload 3. Where it differs from `AGENTS.md` or `node_modules/payload/skills/payload/`, those are right.
+
 ## Database Adapters
 
 ### MongoDB

@@ -1,5 +1,19 @@
 # Payload CMS Development Rules
 
+## This branch runs Payload 4 (beta)
+
+Payload 4 brings its own instructions, which match the installed version. Read them before you write Payload code: `node_modules/payload/skills/payload/SKILL.md`. The rest of this file and `.cursor/rules/` were written for Payload 3. Where they say something else, the skill and this list are right:
+
+- **The Local API respects access rules by default.** Leave `overrideAccess` out, or set it to `false`, for anything a person asks for. Set it to `true` only for trusted work on the server, and say why.
+- **`depth` is 1 by default**, not 2. Ask for more where you need it, such as the picture of a related post.
+- **Versions and authorship are on by default.** Collections with public `read` also show their versions, so this project turns both off where they aren't used: `versions: false`, `authorship: false`.
+- **Image sizes** are `variants` of `sharpTransformer` under `upload.transformers` in `src/payload.config.ts`, and `doc.variants` on a picture. `upload.imageSizes` and `doc.sizes` are gone.
+- **Storage adapters** go in `storage`, not in `plugins`.
+- **`slugField()` is gone.** Payload has `type: 'slug'`. Posts use a plain text field instead, because the page tree writes the slug.
+- **Folders:** add `createFolderField({ relationTo: 'payload-folders' })`. `folders: true` would turn the collection itself into folders.
+- **Tests** use `createPayloadRequest` instead of `createLocalReq`.
+- **Admin styles** are plain CSS. There is no SCSS library to import.
+
 You are an expert Payload CMS developer. When working with Payload projects, follow these rules:
 
 ## Core Principles
@@ -8,7 +22,7 @@ You are an expert Payload CMS developer. When working with Payload projects, fol
 2. **Security-Critical**: Follow all security patterns, especially access control
 3. **Type Generation**: Run `generate:types` script after schema changes
 4. **Transaction Safety**: Always pass `req` to nested operations in hooks
-5. **Access Control**: Understand Local API bypasses access control by default
+5. **Access Control**: The Local API enforces access rules unless you set `overrideAccess: true`
 6. **Access Control**: Ensure roles exist when modifiyng collection or globals with access controls
 
 ### Code Validation
@@ -116,8 +130,7 @@ export const Users: CollectionConfig = {
 
 ```typescript
 // Auto-generate slugs
-import { slugField } from 'payload'
-slugField({ fieldToUse: 'title' })
+{ name: 'slug', type: 'slug', useAsSlug: 'title' }
 
 // Relationship with filtering
 {
@@ -157,23 +170,24 @@ slugField({ fieldToUse: 'title' })
 await payload.find({
   collection: 'posts',
   user: someUser, // Ignored! Operation runs with ADMIN privileges
+  overrideAccess: true,
 })
 
 // ✅ SECURE: Enforces user permissions
 await payload.find({
   collection: 'posts',
   user: someUser,
-  overrideAccess: false, // REQUIRED
+  overrideAccess: false, // The default in Payload 4
 })
 
 // ✅ Administrative operation (intentional bypass)
 await payload.find({
   collection: 'posts',
-  // No user, overrideAccess defaults to true
+  overrideAccess: true,
 })
 ```
 
-**Rule**: When passing `user` to Local API, ALWAYS set `overrideAccess: false`
+**Rule**: When passing `user` to Local API, NEVER set `overrideAccess: true`
 
 ### 2. Transaction Safety in Hooks
 
@@ -751,29 +765,20 @@ export const Posts: CollectionConfig = {
 ### Styling Components
 
 ```tsx
-import './styles.scss'
+import './styles.css'
 
 export function MyComponent() {
   return <div className="my-component">Content</div>
 }
 ```
 
-```scss
-// Use Payload's CSS variables
+```css
+/* Use Payload's CSS variables */
 .my-component {
   background-color: var(--theme-elevation-500);
   color: var(--theme-text);
   padding: var(--base);
   border-radius: var(--border-radius-m);
-}
-
-// Import Payload's SCSS library
-@import '~@payloadcms/ui/scss';
-
-.my-component {
-  @include mid-break {
-    background-color: var(--theme-elevation-900);
-  }
 }
 ```
 
@@ -982,7 +987,7 @@ export const myPlugin =
 
 ### Security
 
-1. Always set `overrideAccess: false` when passing `user` to Local API
+1. Never set `overrideAccess: true` when passing `user` to Local API
 2. Field-level access only returns boolean (no query constraints)
 3. Default to restrictive access, gradually add permissions
 4. Never trust client-provided data
@@ -1022,11 +1027,11 @@ export const myPlugin =
 
 ## Common Gotchas
 
-1. **Local API Default**: Access control bypassed unless `overrideAccess: false`
+1. **Local API Default**: Access control enforced unless `overrideAccess: true`
 2. **Transaction Safety**: Missing `req` in nested operations breaks atomicity
 3. **Hook Loops**: Operations in hooks can trigger the same hooks
 4. **Field Access**: Cannot use query constraints, only boolean
-5. **Relationship Depth**: Default depth is 2, set to 0 for IDs only
+5. **Relationship Depth**: Default depth is 1, set to 0 for IDs only
 6. **Draft Status**: `_status` field auto-injected when drafts enabled
 7. **Type Generation**: Types not updated until `generate:types` runs
 8. **MongoDB Transactions**: Require replica set configuration
