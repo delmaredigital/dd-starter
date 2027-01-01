@@ -25,9 +25,8 @@ import {
   OverviewField,
   PreviewField,
 } from '@payloadcms/plugin-seo/fields'
-import { slugField } from 'payload'
 
-export const Posts: CollectionConfig<'posts'> = {
+export const Posts: CollectionConfig = {
   slug: 'posts',
   access: {
     create: admin,
@@ -38,7 +37,7 @@ export const Posts: CollectionConfig<'posts'> = {
   },
   // This config controls what's populated by default when a post is referenced
   // https://payloadcms.com/docs/queries/select#defaultpopulate-collection-config-property
-  // Type safe if the collection slug generic is passed to `CollectionConfig` - `CollectionConfig<'posts'>
+  // Without `CollectionConfig<'posts'>`, which Payload 4.0.0-beta.15 doesn't accept in `collections`
   defaultPopulate: {
     title: true,
     slug: true,
@@ -111,11 +110,8 @@ export const Posts: CollectionConfig<'posts'> = {
                 position: 'sidebar',
               },
               filterOptions: ({ id }) => {
-                return {
-                  id: {
-                    not_in: [id],
-                  },
-                }
+                // A new post has no ID yet
+                return id ? { id: { not_equals: id } } : true
               },
               hasMany: true,
               relationTo: 'posts',
@@ -205,16 +201,16 @@ export const Posts: CollectionConfig<'posts'> = {
         },
       ],
     },
-    slugField({
-      // The page tree writes the slug. Payload's own hook would then remove the slashes between
-      // folders. In a new collection, use a plain text field instead: this one stays because
-      // its checkbox is a column in the database.
-      overrides: (field) => {
-        const checkbox = field.fields[0]
-        if (checkbox && 'hooks' in checkbox) delete checkbox.hooks
-        return field
-      },
-    }),
+    // The page tree writes the slug. Payload's own slug field would remove the slashes
+    // between folders, so this is a plain text field.
+    {
+      name: 'slug',
+      type: 'text',
+      required: true,
+      unique: true,
+      index: true,
+      admin: { position: 'sidebar' },
+    },
   ],
   hooks: {
     afterChange: [revalidatePost],
@@ -230,4 +226,5 @@ export const Posts: CollectionConfig<'posts'> = {
     },
     maxPerDoc: 50,
   },
+  authorship: false,
 }

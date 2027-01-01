@@ -93,6 +93,8 @@ const queryPostBySlug = cache(async ({ slug }: { slug: string }) => {
   const result = await payload.find({
     collection: 'posts',
     ...readOptions,
+    // Two levels: a related post, and its picture
+    depth: 2,
     limit: 1,
     pagination: false,
     where: {

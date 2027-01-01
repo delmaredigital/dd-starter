@@ -1,4 +1,4 @@
-import type { CollectionConfig } from 'payload'
+import { createFolderField, type CollectionConfig } from 'payload'
 
 import {
   FixedToolbarFeature,
@@ -16,7 +16,6 @@ const dirname = path.dirname(filename)
 
 export const Media: CollectionConfig = {
   slug: 'media',
-  folders: true,
   access: {
     create: admin,
     delete: admin,
@@ -38,44 +37,15 @@ export const Media: CollectionConfig = {
         },
       }),
     },
+    // Payload 4's `folders: true` would turn this collection itself into folders
+    createFolderField({ relationTo: 'payload-folders' }),
   ],
   upload: {
     // Upload to the public/media directory in Next.js making them publicly accessible even outside of Payload
     staticDir: path.resolve(dirname, '../../public/media'),
+    // The image sizes are in `upload.transformers` in payload.config.ts
     adminThumbnail: 'thumbnail',
-    focalPoint: true,
-    imageSizes: [
-      {
-        name: 'thumbnail',
-        width: 300,
-      },
-      {
-        name: 'square',
-        width: 500,
-        height: 500,
-      },
-      {
-        name: 'small',
-        width: 600,
-      },
-      {
-        name: 'medium',
-        width: 900,
-      },
-      {
-        name: 'large',
-        width: 1400,
-      },
-      {
-        name: 'xlarge',
-        width: 1920,
-      },
-      {
-        name: 'og',
-        width: 1200,
-        height: 630,
-        crop: 'center',
-      },
-    ],
   },
+  versions: false,
+  authorship: false,
 }

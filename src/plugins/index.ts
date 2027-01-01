@@ -98,6 +98,7 @@ export const plugins: Plugin[] = [
       readVersions: admin,
     },
     collectionOverrides: {
+      authorship: false,
       hooks: { afterChange: [revalidatePage], afterDelete: [revalidateDeletedPage] },
     },
     layouts: puckLayoutOptions,
@@ -133,6 +134,8 @@ export const plugins: Plugin[] = [
     access: ({ req }) => isAdmin(req.user),
     customizeFolderCollection: (collection) => ({
       ...collection,
+      versions: false,
+      authorship: false,
       access: {
         ...((collection.access as Record<string, unknown> | undefined) ?? {}),
         create: admin,
@@ -167,6 +170,9 @@ export const plugins: Plugin[] = [
   redirectsPlugin({
     collections: ['pages', 'posts'],
     overrides: {
+      // Payload 4 keeps versions by default, and lets everyone who may read a redirect read them
+      versions: false,
+      authorship: false,
       access: { create: admin, update: admin, delete: admin },
       // @ts-expect-error - This is a valid override, mapped fields don't resolve to the same type
       fields: ({ defaultFields }) => {

@@ -1,9 +1,10 @@
 // @vitest-environment node
 import { randomUUID } from 'node:crypto'
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest'
-import { createLocalReq, getPayload, type Payload, type PayloadRequest } from 'payload'
+import { createPayloadRequest, getPayload, type Payload, type PayloadRequest } from 'payload'
+import { buildEditorState } from '@payloadcms/richtext-lexical'
 import config from '@/payload.config'
-import type { User } from '@/payload-types'
+import type { Post, User } from '@/payload-types'
 
 /**
  * The starter's role model, exercised against real Payload access control:
@@ -13,9 +14,13 @@ import type { User } from '@/payload-types'
  * Needs POSTGRES_URL. Media writes go to disk instead of Vercel Blob, and
  * revalidation is stubbed because there is no Next.js request in play.
  */
-vi.mock('@payloadcms/storage-vercel-blob', () => ({
-  vercelBlobStorage: () => (config: unknown) => config,
-}))
+vi.mock('@payloadcms/storage-vercel-blob', async (importOriginal) => {
+  const { vercelBlobStorage } = await importOriginal<typeof import('@payloadcms/storage-vercel-blob')>()
+  return {
+    vercelBlobStorage: (options: Parameters<typeof vercelBlobStorage>[0]) =>
+      vercelBlobStorage({ ...options, enabled: false }),
+  }
+})
 vi.mock('next/cache', async (importOriginal) => ({
   ...(await importOriginal<typeof import('next/cache')>()),
   revalidatePath: vi.fn(),
@@ -30,25 +35,7 @@ const prefix = `cms-access-${randomUUID().slice(0, 8)}`
 const context = { disableRevalidate: true }
 const identities: Identity[] = ['anonymous', 'user', 'admin']
 
-const paragraph = (text: string) => ({
-  root: {
-    type: 'root',
-    direction: null,
-    format: '' as const,
-    indent: 0,
-    version: 1,
-    children: [
-      {
-        type: 'paragraph',
-        direction: null,
-        format: '',
-        indent: 0,
-        version: 1,
-        children: [{ type: 'text', text, detail: 0, format: 0, mode: 'normal', style: '', version: 1 }],
-      },
-    ],
-  },
-})
+const paragraph = (text: string) => buildEditorState<Post['content']>({ text })
 const png = Buffer.from(
   'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADElEQVR4nGP4//8/AAX+Av4N70a4AAAAAElFTkSuQmCC',
   'base64',
@@ -107,7 +94,7 @@ async function createMedia(user: Actor = actors.admin, overrideAccess = true) {
 const expectAllowed = async <T,>(op: Promise<T>, allowed: boolean) =>
   allowed ? expect(op).resolves.toBeDefined() : expect(op).rejects.toMatchObject({ status: 403 })
 
-const localReq = (identity: Identity) => createLocalReq({ user: actors[identity] ?? undefined }, payload)
+const localReq = (identity: Identity) => createPayloadRequest({ payload, user: actors[identity] ?? undefined })
 
 beforeAll(async () => {
   payload = await getPayload({ config })
@@ -150,27 +137,29 @@ describe.each(identities)('as %s', (identity) => {
     const folder = await payload.create({
       collection: 'payload-folders',
       data: { name: prefix, pathSegment: `${prefix}-${collection}` },
+      overrideAccess: true,
     })
     const data = { folder: folder.id, puckData: { root: { props: {} }, content: [] } }
     try {
       const doc = track(
         collection,
-        await payload.create({ collection, data: { ...data, title: 'First' }, draft: true, context }),
+        await payload.create({ collection, data: { ...data, title: 'First' }, draft: true, context, overrideAccess: true }),
       )
       expect(doc.slug).toBe(`${prefix}-${collection}/first`)
 
-      const untitled = track(collection, await payload.create({ collection, data, draft: true, context }))
+      const untitled = track(collection, await payload.create({ collection, data, draft: true, context, overrideAccess: true }))
       const titled = await payload.update({
         collection,
         id: untitled.id,
         data: { title: 'Second' },
         draft: true,
         context,
+        overrideAccess: true,
       })
       expect(titled.slug).toBe(`${prefix}-${collection}/second`)
     } finally {
-      for (const { collection: type, id } of created.splice(-2)) await payload.delete({ collection: type, id, context })
-      await payload.delete({ collection: 'payload-folders', id: folder.id })
+      for (const { collection: type, id } of created.splice(-2)) await payload.delete({ collection: type, id, context, overrideAccess: true })
+      await payload.delete({ collection: 'payload-folders', id: folder.id, overrideAccess: true })
     }
   })
 
@@ -252,7 +241,7 @@ describe.each(identities)('as %s', (identity) => {
         // Search records are created by the plugin's sync hook, never by a request.
         const expected = slug === 'search' && operation === 'create' ? false : isAdmin
         const check = payload.collections[slug].config.access[operation]
-        expect(await check({ req }), `${slug}.${operation}`).toBe(expected)
+        expect(await check({ req, slug }), `${slug}.${operation}`).toBe(expected)
       }
     })
   })
@@ -271,10 +260,10 @@ describe.each(identities)('as %s', (identity) => {
     it(`${isAdmin ? 'grants' : 'denies'} read and ${isAdmin ? 'may grant' : 'denies'} writes`, async () => {
       const req = await localReq(identity)
       const access = payload.collections[slug].config.access
-      expect(Boolean(await access.read({ req })), `${slug}.read`).toBe(isAdmin)
+      expect(Boolean(await access.read({ req, slug })), `${slug}.read`).toBe(isAdmin)
       if (!isAdmin) {
         for (const operation of ['create', 'update', 'delete'] as const) {
-          expect(await access[operation]({ req }), `${slug}.${operation}`).toBe(false)
+          expect(await access[operation]({ req, slug }), `${slug}.${operation}`).toBe(false)
         }
       }
     })
@@ -290,7 +279,7 @@ describe.each(identities)('as %s', (identity) => {
         const req = await localReq(identity)
         const access = payload.collections[slug].config.access
         for (const operation of ['create', 'update', 'delete'] as const) {
-          expect(Boolean(await access[operation]({ req })), `${slug}.${operation}`).toBe(false)
+          expect(Boolean(await access[operation]({ req, slug })), `${slug}.${operation}`).toBe(false)
         }
       })
     }
@@ -300,8 +289,8 @@ describe.each(identities)('as %s', (identity) => {
     it(`${isAdmin ? 'grants' : 'denies'} read`, async () => {
       const req = await localReq(identity)
       const access = payload.globals.config.find((g) => g.slug === 'xp-state')!.access
-      expect(Boolean(await access.read!({ req }))).toBe(isAdmin)
-      if (!isAdmin) expect(Boolean(await access.update!({ req }))).toBe(false)
+      expect(Boolean(await access.read!({ req, slug: 'xp-state' }))).toBe(isAdmin)
+      if (!isAdmin) expect(Boolean(await access.update!({ req, slug: 'xp-state' }))).toBe(false)
     })
   })
 })

@@ -16,4 +16,6 @@ export const PuckTemplates: CollectionConfig = {
     update: admin,
     delete: admin,
   },
+  versions: false,
+  authorship: false,
 }
